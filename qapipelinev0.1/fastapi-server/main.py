@@ -6,6 +6,9 @@ from bs4 import BeautifulSoup
 from pathlib import Path
 from prompts.gherkin_prompt import build_gherkin_prompt
 from prompts.steps_prompt import build_steps_prompt
+import json
+from classifier.failure_classifier import FailureClassifier
+from classifier.synthetic_data_generator import SyntheticDataGenerator
 
 app = FastAPI()
 
@@ -102,6 +105,116 @@ async def generate_steps(request: GenerateStepsRequest):
         return {"status": "error", "message": f"Ollama unreachable: {str(e)}"}
     except Exception as e:
         return {"status": "error", "message": str(e)}
+    
+# ============ STAGE 4: FAILURE CLASSIFICATION ============
+
+@app.post("/generate-synthetic-data")
+async def generate_synthetic_data_endpoint(num_samples: int = 500):
+    """Generate synthetic training data."""
+    try:
+        generator = SyntheticDataGenerator()
+        samples = generator.generate_dataset(num_samples=num_samples)
+        
+        output_path = os.path.join(os.path.dirname(__file__), "classifier/data/synthetic_failures.json")
+        os.makedirs(os.path.dirname(output_path), exist_ok=True)
+        
+        with open(output_path, 'w') as f:
+            json.dump(samples, f, indent=2)
+        
+        return {
+            "status": "success",
+            "file": output_path,
+            "distribution": {
+                "flaky": sum(1 for s in samples if s['label'] == 'flaky'),
+                "real_bug": sum(1 for s in samples if s['label'] == 'real_bug'),
+                "regression": sum(1 for s in samples if s['label'] == 'regression'),
+                "environment": sum(1 for s in samples if s['label'] == 'environment')
+            }
+        }
+    except Exception as e:
+        return {"status": "error", "message": str(e)}, 500
+
+
+@app.post("/train-classifier")
+async def train_classifier_endpoint(data_file: str = None):
+    """Train the classifier on labeled failure data."""
+    try:
+        if data_file is None:
+            data_file = os.path.join(os.path.dirname(__file__), "classifier/data/synthetic_failures.json")
+        
+        if not os.path.exists(data_file):
+            return {"status": "error", "message": f"Data file not found: {data_file}"}, 404
+        
+        with open(data_file) as f:
+            training_data = json.load(f)
+        
+        classifier = FailureClassifier()
+        metrics = classifier.train(training_data)
+        
+        return {
+            "status": "success",
+            "metrics": metrics
+        }
+    except Exception as e:
+        return {"status": "error", "message": str(e)}, 500
+
+
+@app.post("/classify-failure")
+async def classify_failure_endpoint(failure: dict):
+    """Classify a single test failure."""
+    try:
+        classifier = FailureClassifier()
+        result = classifier.classify(failure)
+        
+        return {
+            "status": "success",
+            "result": result
+        }
+    except Exception as e:
+        return {"status": "error", "message": str(e)}, 500
+
+
+@app.get("/classifier-metrics")
+async def get_classifier_metrics():
+    """Get classifier metrics and feature importance."""
+    try:
+        classifier = FailureClassifier()
+        
+        if classifier.model is None:
+            return {"status": "error", "message": "Model not trained"}
+        
+        importance = classifier.get_feature_importance()
+        
+        return {
+            "status": "success",
+            "feature_importance": importance
+        }
+    except Exception as e:
+        return {"status": "error", "message": str(e)}, 500
+
+
+@app.post("/evaluate-classifier")
+async def evaluate_classifier_endpoint(test_file: str = None):
+    """Evaluate classifier on test data."""
+    try:
+        if test_file is None:
+            test_file = os.path.join(os.path.dirname(__file__), "classifier/data/synthetic_failures.json")
+        
+        if not os.path.exists(test_file):
+            return {"status": "error", "message": f"Test file not found: {test_file}"}, 404
+        
+        with open(test_file) as f:
+            test_data = json.load(f)
+        
+        classifier = FailureClassifier()
+        metrics = classifier.evaluate(test_data)
+        
+        return {
+            "status": "success",
+            "metrics": metrics
+        }
+    except Exception as e:
+        return {"status": "error", "message": str(e)}, 500
 
 @app.get("/health")
 async def health():
