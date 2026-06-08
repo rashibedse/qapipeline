@@ -71,8 +71,9 @@ st.markdown("""
 1. Generate Gherkin test cases from requirements.
 2. Generate Cucumber step definitions.
 3. Execute automated tests.
-4. Classify failures using machine learning.
-5. Analyze model insights and feature importance.
+4.View Test results.
+5. Classify failures using machine learning.
+6. Analyze model insights and feature importance.
 """)
 
 st.divider()
