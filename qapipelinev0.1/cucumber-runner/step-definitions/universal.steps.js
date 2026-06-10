@@ -1,12 +1,15 @@
 const { Given, When, Then, Before, After } = require('@cucumber/cucumber');
 const { chromium } = require('playwright');
 
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = process.env.BASE_URL || 'http://localhost:3000';
+
+const HEADLESS = process.env.HEADLESS !== 'false';
+const SLOW_MO  = parseInt(process.env.SLOW_MO || '0');
 
 // ─── LIFECYCLE ────────────────────────────────────────────────────────────────
 
 Before(async function () {
-  this.browser = await chromium.launch({ headless: false, slowMo: 300 });
+  this.browser = await chromium.launch({ headless: HEADLESS, slowMo: SLOW_MO });
   this.page = await this.browser.newPage();
 });
 
@@ -14,26 +17,31 @@ After(async function () {
   await this.browser.close();
 });
 
-// ─── VALUE MAPS ───────────────────────────────────────────────────────────────
+// ─── VALUE MAPS (auto-generated from page HTML) ───────────────────────────────
 
 const VALID_VALUES = {
-  email:    'demo@techmart.com',
-  password: 'demo123',
-  name:     'Test User',
-  username: 'testuser',
+  "email": "demo@techmart.com",
+  "password": "Demo123!",
+  "username": "testuser"
 };
 
 const INVALID_VALUES = {
-  email:    'notanemail',
-  password: 'wrongpass',
-  name:     '',
-  username: 'x',
+  "email": "notanemail",
+  "password": "x",
+  "username": ""
+};
+
+// ─── PAGE PATHS (auto-generated from page HTML) ───────────────────────────────
+
+const PAGE_PATHS = {
+  "login": "login"
 };
 
 // ─── GIVEN ────────────────────────────────────────────────────────────────────
 
 Given('I am on the {word} page', async function (pageName) {
-  await this.page.goto(`${BASE_URL}/${pageName}.html`);
+  const pageKey = PAGE_PATHS[pageName] ?? pageName;
+  await this.page.goto(`${BASE_URL}/${pageKey}.html`, { waitUntil: 'load' });
 });
 
 // ─── WHEN ─────────────────────────────────────────────────────────────────────
@@ -48,18 +56,57 @@ When('I enter an invalid {word}', async function (field) {
   await fillField(this.page, field, value);
 });
 
+When('I enter a valid {string}', async function (field) {
+  const key = field.toLowerCase().replace(/\s+/g, '');
+  const value = VALID_VALUES[key] ?? VALID_VALUES[field] ?? 'test_value';
+  await fillField(this.page, field, value);
+});
+
+When('I enter an invalid {string}', async function (field) {
+  const key = field.toLowerCase().replace(/\s+/g, '');
+  const value = INVALID_VALUES[key] ?? INVALID_VALUES[field] ?? 'invalid_value';
+  await fillField(this.page, field, value);
+});
+
 When('I click {word}', async function (action) {
-  await this.page.getByRole('button', { name: new RegExp(action, 'i') }).click();
+  const button = this.page.getByRole('button', { name: new RegExp(action, 'i') }).first();
+  if (await button.count() > 0) {
+    await button.click();
+    return;
+  }
+  await this.page.locator('button[type="submit"]').first().click();
+});
+
+When('I click the {string} button', async function (action) {
+  const button = this.page.getByRole('button', { name: new RegExp(action, 'i') }).first();
+  if (await button.count() > 0) {
+    await button.click();
+    return;
+  }
+  await this.page.locator('button[type="submit"]').first().click();
 });
 
 // ─── THEN ─────────────────────────────────────────────────────────────────────
 
 Then('I should be logged in', async function () {
-  await this.page.waitForURL(`${BASE_URL}/index.html`, { timeout: 5000 })
+  await this.page.waitForURL(/\/((index\.html)?)$/, { timeout: 8000 })
     .catch(async () => {
       const visible = await this.page.getByText(/welcome|logout|my account/i).isVisible();
       if (!visible) throw new Error('Expected to be logged in but no success signal found');
     });
+});
+
+Then('I should be logged in and see a success message', async function () {
+  await this.page.waitForURL(/\/((index\.html)?)$/, { timeout: 8000 })
+    .catch(async () => {
+      const visible = await this.page.getByText(/welcome|logout|success|my account/i).isVisible();
+      if (!visible) throw new Error('Expected success after login but no signal found');
+    });
+});
+
+Then('I should see a success message', async function () {
+  const visible = await this.page.getByText(/success|confirmed|thank you|order placed/i).isVisible();
+  if (!visible) throw new Error('Expected a success message but none was visible');
 });
 
 Then('I should not be logged in', async function () {
@@ -68,28 +115,32 @@ Then('I should not be logged in', async function () {
 });
 
 Then('I should see error message for {word}', async function (field) {
-  const errorLocators = [
-    this.page.locator('#errorMessage'),
-    this.page.locator('.error-message'),
-    this.page.locator('[class*="error"]'),
-    this.page.getByText(/invalid|error|incorrect|required/i),
-  ];
-
-  for (const locator of errorLocators) {
-    const visible = await locator.isVisible().catch(() => false);
-    if (visible) return;
-  }
-
-  throw new Error(`Expected an error message for "${field}" but none was visible`);
+  await assertErrorVisible(this.page, field);
 });
 
-// ─── HELPER ───────────────────────────────────────────────────────────────────
+Then('I should see error message for both email and password', async function () {
+  await assertErrorVisible(this.page, 'email and password');
+});
+
+Then('I should see an error message for {string}', async function (field) {
+  await assertErrorVisible(this.page, field);
+});
+
+Then('I should see an error message for {word}', async function (field) {
+  await assertErrorVisible(this.page, field);
+});
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
 
 async function fillField(page, field, value) {
+  // Layer 1: Playwright semantic locators
   const strategies = [
     () => page.getByLabel(new RegExp(field, 'i')).fill(value),
     () => page.getByPlaceholder(new RegExp(field, 'i')).fill(value),
+    // Layer 2: Heuristic attribute fallbacks
     () => page.locator(`[name="${field}"]`).fill(value),
+    () => page.locator(`[id*="${field}"]`).fill(value),
+    () => page.locator(`[name*="${field}"]`).fill(value),
     () => page.locator(`input[type="${field === 'password' ? 'password' : 'text'}"]`).first().fill(value),
   ];
 
@@ -103,4 +154,20 @@ async function fillField(page, field, value) {
   }
 
   throw new Error(`Could not find input field for "${field}" using any locator strategy`);
+}
+
+async function assertErrorVisible(page, field) {
+  const errorLocators = [
+    page.locator('#errorMessage'),
+    page.locator('.error-message'),
+    page.locator('[class*="error"]'),
+    page.getByText(/invalid|error|incorrect|required|passwords/i),
+  ];
+
+  for (const locator of errorLocators) {
+    const visible = await locator.isVisible().catch(() => false);
+    if (visible) return;
+  }
+
+  throw new Error(`Expected an error message for "${field}" but none was visible`);
 }

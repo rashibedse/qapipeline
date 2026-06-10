@@ -1,0 +1,293 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "user-login;successful-login-with-valid-credentials",
+        "keyword": "Scenario",
+        "line": 3,
+        "name": "Successful login with valid credentials",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "failed",
+              "duration": 36902899799,
+              "error_message": "Error: function timed out, ensure the promise resolves within 5000 milliseconds\n    at Timeout.<anonymous> (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\node_modules\\@cucumber\\cucumber\\lib\\time.js:64:20)\n    at listOnTimeout (node:internal/timers:588:17)\n    at process.processTimers (node:internal/timers:523:7)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "I am on the login page",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:42"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 5,
+            "name": "I enter a valid email",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:49"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 6,
+            "name": "I enter a valid password",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:49"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 7,
+            "name": "I click login",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:71"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 8,
+            "name": "I should be logged in",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:91"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "failed",
+              "duration": 2501099,
+              "error_message": "TypeError: Cannot read properties of undefined (reading 'close')\n    at World.<anonymous> (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\step-definitions\\universal.steps.js:17:22)"
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "user-login;failed-login-with-invalid-email",
+        "keyword": "Scenario",
+        "line": 10,
+        "name": "Failed login with invalid email",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 1029681499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 11,
+            "name": "I am on the login page",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 107113799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 12,
+            "name": "I enter an invalid email",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:54"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 267671699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "I enter a valid password",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:49"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 32659999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "I click login",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 458848200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 15,
+            "name": "I should see error message for email",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:117"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 47736400,
+              "error_message": "Error: Expected an error message for \"email\" but none was visible\n    at assertErrorVisible (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\step-definitions\\universal.steps.js:172:9)\n    at async World.<anonymous> (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\step-definitions\\universal.steps.js:118:3)"
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 132984799
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "user-login;failed-login-with-invalid-password",
+        "keyword": "Scenario",
+        "line": 17,
+        "name": "Failed login with invalid password",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 452533300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 18,
+            "name": "I am on the login page",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 66591899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 19,
+            "name": "I enter a valid email",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:49"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 239469499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "I enter an invalid password",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:54"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 27083999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 21,
+            "name": "I click login",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 87693500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 22,
+            "name": "I should see error message for password",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:117"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 31974099,
+              "error_message": "Error: Expected an error message for \"password\" but none was visible\n    at assertErrorVisible (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\step-definitions\\universal.steps.js:172:9)\n    at async World.<anonymous> (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\step-definitions\\universal.steps.js:118:3)"
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 99540899
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "user-login",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "User Login",
+    "tags": [],
+    "uri": "..\\..\\dummysite\\tests\\generated\\user_login.feature"
+  }
+]
