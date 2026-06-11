@@ -1,3 +1,87 @@
+"""
+prompts/gherkin_prompt.py  — drop-in replacement with few-shot examples
+
+Only change from the original: full scenario examples are added so the
+7B model copies structure instead of hallucinating step text.
+"""
+
+_FEW_SHOT_SCENARIOS = """
+-------------------------------------
+COMPLETE EXAMPLE — study this output format carefully
+-------------------------------------
+
+Feature: User Login
+
+  Scenario: Successful login with valid credentials
+    Given I am on the login page
+    When I enter a valid email
+    And I enter a valid password
+    And I click login
+    Then I should be logged in
+
+  Scenario: Failed login with invalid email
+    Given I am on the login page
+    When I enter an invalid email
+    And I enter a valid password
+    And I click login
+    Then I should see error message for email
+
+  Scenario: Failed login with invalid password
+    Given I am on the login page
+    When I enter a valid email
+    And I enter an invalid password
+    And I click login
+    Then I should see error message for password
+
+  Scenario: Login attempt with both fields invalid
+    Given I am on the login page
+    When I enter an invalid email
+    And I enter an invalid password
+    And I click login
+    Then I should not be logged in
+
+-------------------------------------
+ALLOWED STEP PATTERNS — use ONLY these, word for word
+-------------------------------------
+
+GIVEN (pick one per scenario):
+  Given I am on the login page
+  Given I am on the register page
+  Given I am on the dashboard page
+
+WHEN / AND (combine as needed):
+  When I enter a valid email
+  When I enter an invalid email
+  When I enter a valid password
+  When I enter an invalid password
+  When I enter a valid username
+  When I enter an invalid username
+  And I enter a valid email
+  And I enter an invalid email
+  And I enter a valid password
+  And I enter an invalid password
+  And I enter a valid username
+  And I enter an invalid username
+  And I click login
+  And I click submit
+  And I click register
+
+THEN (pick one per scenario):
+  Then I should be logged in
+  Then I should not be logged in
+  Then I should see error message for email
+  Then I should see error message for password
+  Then I should see error message for username
+
+CRITICAL: every word above is fixed. Do NOT substitute synonyms.
+  ✗ When I type a valid email
+  ✗ When I fill in the email
+  ✗ And I press login
+  ✓ When I enter a valid email
+  ✓ And I click login
+"""
+
+
 def build_gherkin_prompt(feature_name: str, feature_description: str, site_name: str = "the website") -> str:
     return f"""
 You are a QA engineer writing STRICT and AUTOMATION-FRIENDLY Gherkin test cases for {site_name}.
@@ -33,27 +117,6 @@ And I enter a valid password
 And I click login
 
 -------------------------------------
-CONTROLLED STEP VOCABULARY (MANDATORY)
--------------------------------------
-
-You MUST use ONLY these patterns:
-
-GIVEN:
-- Given I am on the <page> page
-
-WHEN:
-- When I enter a valid <field>
-- When I enter an invalid <field>
-- And I enter a valid <field>
-- And I enter an invalid <field>
-- And I click <action>
-
-THEN:
-- Then I should be logged in
-- Then I should not be logged in
-- Then I should see error message for <field>
-
--------------------------------------
 STRICT LANGUAGE RULES
 -------------------------------------
 
@@ -72,6 +135,8 @@ REALISM RULES
 - DO NOT invent unsupported features
 - DO NOT assume backend behavior beyond description
 
+{_FEW_SHOT_SCENARIOS}
+
 -------------------------------------
 OUTPUT RULES
 -------------------------------------
@@ -81,4 +146,8 @@ OUTPUT RULES
 - NO explanations
 - NO triple backticks
 - Start EXACTLY with: Feature:
+
+-------------------------------------
+NOW generate scenarios for: {feature_name}
+-------------------------------------
 """
