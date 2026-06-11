@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Body
+from prompts.heal_prompt import build_heal_prompt
 from pydantic import BaseModel
 import requests
 import os
@@ -27,6 +28,12 @@ OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434/api/generate")
 class GenerateRequest(BaseModel):
     feature_name: str
     feature_description: str
+
+class HealSelectorRequest(BaseModel):
+    field: str        # e.g. "email", "password"
+    dom: str          # page HTML snapshot sent from the test runner
+    context: str = "" # optional: the step text that failed, for logging
+
 
 class GenerateStepsRequest(BaseModel):
     feature_name: str
@@ -408,5 +415,40 @@ async def classify_results_endpoint(request: ClassifyResultsRequest = ClassifyRe
             "classifications": classifications
         }
 
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+    
+@app.post("/heal-selector")
+async def heal_selector(request: HealSelectorRequest):
+    ##Layer 3 self-healing endpoint.
+    ##Called by universal.steps.js when layers 1 & 2 both fail to find an element.
+    ##Returns the best Playwright locator string for the given field.
+    
+    try:
+        # Truncate DOM to avoid overloading the 7B model context window
+        dom_snippet = request.dom[:3000] if len(request.dom) > 3000 else request.dom
+ 
+        prompt = build_heal_prompt(request.field, dom_snippet)
+        raw = call_ollama(prompt)
+ 
+        # Clean up — model sometimes adds quotes or newlines
+        selector = raw.strip().strip('"').strip("'").strip()
+ 
+        # Safety fallback if model returns garbage
+        if not selector or len(selector) > 200:
+            selector = f"locator('[name=\"{request.field}\"]')"
+ 
+        # Log the healing attempt (visible in FastAPI terminal)
+        print(f"[HEAL] field='{request.field}' → selector='{selector}' | step='{request.context}'")
+ 
+        return {
+            "status": "success",
+            "field": request.field,
+            "selector": selector,
+            "context": request.context,
+        }
+ 
+    except requests.RequestException as e:
+        return {"status": "error", "message": f"Ollama unreachable: {str(e)}"}
     except Exception as e:
         return {"status": "error", "message": str(e)}
