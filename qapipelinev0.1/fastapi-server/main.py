@@ -21,7 +21,7 @@ BASE_URL = os.getenv("BASE_URL", "http://localhost:3000/login.html")
 
 # FIX: model name is now env-configurable — switch to qwen (or any pulled model)
 # without touching code. Default is qwen2.5-coder which handles code well.
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "phi3:latest")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5-coder")
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434/api/generate")
 
 
