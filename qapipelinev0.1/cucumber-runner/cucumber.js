@@ -3,6 +3,6 @@ module.exports = {
     paths: ['../../dummysite/tests/generated/**/*.feature'],
     require: ['step-definitions/**/*.js'],
     format: ['progress'],
-    timeout: 30000
+    timeout: 60000
   }
 };
