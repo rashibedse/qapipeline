@@ -1,14 +1,19 @@
-const { Given, When, Then, Before, After } = require('@cucumber/cucumber');
+const { Given, When, Then, Before, After, setDefaultTimeout } = require('@cucumber/cucumber');
 const { chromium } = require('playwright');
-const https = require('http'); // for calling FastAPI /heal-selector
-
-const BASE_URL = process.env.BASE_URL || 'http://localhost:3000';
-const FASTAPI_URL = process.env.FASTAPI_URL || 'http://localhost:8000';
-
 const fs = require('fs');
 const path = require('path');
+const https = require('https'); // ◄ FIXED: Added missing import for Layer 3 AI healing
 
+const BASE_URL = process.env.BASE_URL || 'http://localhost:3000';
 const CACHE_FILE = path.join(__dirname, 'selector_cache.json');
+const HEALING_LOG_FILE = path.join(__dirname, 'healing_log.json');
+
+const HEADLESS = process.env.HEADLESS !== 'false';
+const SLOW_MO = parseInt(process.env.SLOW_MO || '0');
+
+setDefaultTimeout(100000); // must be > callHealSelector's 90000ms timeout
+
+// ─── CACHE & LOGGING HELPERS ─────────────────────────────────────────────────
 
 function loadSelectorCache() {
   try {
@@ -26,17 +31,10 @@ function saveSelectorCache(cache) {
   }
 }
 
-// Cache key = page path + field, so the same field name on different
-// pages (e.g. "email" on login vs. register) doesn't collide.
 function getCacheKey(page, field) {
   const { pathname } = new URL(page.url());
   return `${pathname}::${field}`;
 }
-
-const HEADLESS = process.env.HEADLESS !== 'false';
-const SLOW_MO  = parseInt(process.env.SLOW_MO || '0');
-
-const HEALING_LOG_FILE = path.join(__dirname, 'healing_log.json');
 
 function logHealingEvent(event) {
   let log = [];
@@ -53,10 +51,6 @@ function logHealingEvent(event) {
   }
 }
 
-
-const { setDefaultTimeout } = require('@cucumber/cucumber');
-setDefaultTimeout(100000); // must be > callHealSelector's 90000ms timeout
-
 // ─── LIFECYCLE ────────────────────────────────────────────────────────────────
 
 Before(async function () {
@@ -65,27 +59,46 @@ Before(async function () {
 });
 
 After(async function () {
-  await this.browser.close();
+  if (this.browser) {
+    await this.browser.close();
+  }
 });
 
-// ─── VALUE MAPS ───────────────────────────────────────────────────────────────
+// ─── VALUE MAPS (auto-generated from page HTML) ───────────────────────────────
 
 const VALID_VALUES = {
   "email": "demo@techmart.com",
-  "password": "demo123",   
-  "username": "testuser"
+  "password": "Demo123!",
+  "name": "Test User",
+  "firstname": "Test",
+  "lastname": "User",
+  "phone": "9876543210",
+  "address": "123 Test Street",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "zip": "400001",
+  "cardnumber": "4111111111111111",
+  "cvv": "123"
 };
 
 const INVALID_VALUES = {
-  "email": "wrong@example.com",   // was "notanemail" — passes HTML5 format check, fails backend auth
+  "email": "notanemail",
   "password": "x",
-  "username": ""
+  "name": "",
+  "firstname": "",
+  "lastname": "",
+  "phone": "abc",
+  "zip": "abc",
+  "cardnumber": "1234",
+  "cvv": "99"
 };
 
-// ─── PAGE PATHS ───────────────────────────────────────────────────────────────
-
 const PAGE_PATHS = {
-  "login": "login"
+  "login": "login",
+  "registration": "register",
+  "cart": "cart",
+  "checkout": "checkout",
+  "index": "index"
 };
 
 // ─── GIVEN ────────────────────────────────────────────────────────────────────
@@ -99,24 +112,24 @@ Given('I am on the {word} page', async function (pageName) {
 
 When('I enter a valid {word}', async function (field) {
   const value = VALID_VALUES[field] ?? 'test_value';
-  await fillField(this.page, field, value, `I enter a valid ${field}`);
+  await fillField(this.page, field, value);
 });
 
 When('I enter an invalid {word}', async function (field) {
   const value = INVALID_VALUES[field] ?? 'invalid_value';
-  await fillField(this.page, field, value, `I enter an invalid ${field}`);
+  await fillField(this.page, field, value);
 });
 
 When('I enter a valid {string}', async function (field) {
   const key = field.toLowerCase().replace(/\s+/g, '');
   const value = VALID_VALUES[key] ?? VALID_VALUES[field] ?? 'test_value';
-  await fillField(this.page, field, value, `I enter a valid ${field}`);
+  await fillField(this.page, field, value);
 });
 
 When('I enter an invalid {string}', async function (field) {
   const key = field.toLowerCase().replace(/\s+/g, '');
   const value = INVALID_VALUES[key] ?? INVALID_VALUES[field] ?? 'invalid_value';
-  await fillField(this.page, field, value, `I enter an invalid ${field}`);
+  await fillField(this.page, field, value);
 });
 
 When('I click {word}', async function (action) {
@@ -177,11 +190,91 @@ Then('I should see an error message for {string}', async function (field) {
   await assertErrorVisible(this.page, field);
 });
 
-Then('I should see an error message for {word}', async function (field) {
-  await assertErrorVisible(this.page, field);
-});
+// ─── MAIN FILL FUNCTION (Layers 4 → 1 → 2 → 3) ───────────────────────────────
 
-// ─── HELPER: call FastAPI /heal-selector ─────────────────────────────────────
+async function fillField(page, field, value, stepContext = '') {
+  const cacheKey = getCacheKey(page, field);
+  const cache = loadSelectorCache();
+
+  // ── Layer 4: Selector cache ──────────────────────────────────────────────
+  if (cache[cacheKey]) {
+    try {
+      await applyHealedSelector(page, cache[cacheKey], value);
+      console.log(`[Layer 4] ✓ filled '${field}' using cached selector: ${cache[cacheKey]}`);
+      logHealingEvent({ type: 'fill', field, layer: 4, selector: cache[cacheKey], result: 'pass' });
+      return;
+    } catch {
+      console.log(`[Layer 4] ✗ cached selector for '${field}' no longer works — falling back`);
+      logHealingEvent({ type: 'fill', field, layer: 4, selector: cache[cacheKey], result: 'stale' });
+      delete cache[cacheKey];
+      saveSelectorCache(cache);
+    }
+  }
+
+  // ── Layer 1: Playwright semantic locators ────────────────────────────────
+  const layer1Strategies = [
+    () => page.getByLabel(new RegExp(field, 'i')).fill(value, { timeout: 1500 }),
+    () => page.getByPlaceholder(new RegExp(field, 'i')).fill(value, { timeout: 1500 }),
+  ];
+
+  for (const strategy of layer1Strategies) {
+    try {
+      await strategy();
+      console.log(`[Layer 1] ✓ filled '${field}'`);
+      logHealingEvent({ type: 'fill', field, layer: 1, result: 'pass' });
+      return;
+    } catch {
+      // try next
+    }
+  }
+
+  // ── Layer 2: Heuristic attribute fallbacks ───────────────────────────────
+  const layer2Selectors = [
+    `[name="${field}"]`,
+    `[id*="${field}"]`,
+    `[name*="${field}"]`,
+    `input[type="${field === 'password' ? 'password' : 'text'}"]`,
+  ];
+
+  for (const sel of layer2Selectors) {
+    try {
+      const target = page.locator(sel).first();
+      await target.fill(value, { timeout: 1500 });
+      const matchedHtml = await target.evaluate(el => el.outerHTML).catch(() => '');
+      console.log(`[Layer 2] ✓ filled '${field}' via heuristic: ${sel}`);
+      console.log(`[Layer 2]   matched element: ${matchedHtml}`);
+      logHealingEvent({ type: 'fill', field, layer: 2, selector: sel, matchedElement: matchedHtml, result: 'pass' });
+      
+      cache[cacheKey] = sel;
+      saveSelectorCache(cache);
+      return;
+    } catch { /* try next */ }
+  }
+
+  // ── Layer 3: AI healing via FastAPI + Ollama ─────────────────────────────
+  console.log(`[Layer 3] Layers 1 & 2 failed for '${field}' — calling /heal-selector`);
+  try {
+    const dom = await page.locator('form').first().evaluate(el => el.outerHTML).catch(() => page.content());
+    const healedSelector = await callHealSelector(field, dom, stepContext);
+    console.log(`[Layer 3] LLM returned selector: ${healedSelector}`);
+    
+    await applyHealedSelector(page, healedSelector, value);
+    console.log(`[Layer 3] ✓ healed '${field}' with selector: ${healedSelector}`);
+    logHealingEvent({ type: 'fill', field, layer: 3, selector: healedSelector, result: 'pass' });
+    
+    cache[cacheKey] = healedSelector;
+    saveSelectorCache(cache);
+    return;
+  } catch (healError) {
+    console.error(`[Layer 3] ✗ healing failed for '${field}': ${healError.message}`);
+    logHealingEvent({ type: 'fill', field, layer: 3, result: 'fail', details: healError.message });
+  }
+
+  logHealingEvent({ type: 'fill', field, layer: 'none', result: 'fail', details: 'all layers exhausted' });
+  throw new Error(`Could not find input field for "${field}" using layers 1, 2, 3, or cache (Layer 4)`);
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
 
 function callHealSelector(field, dom, context) {
   return new Promise((resolve, reject) => {
@@ -215,7 +308,7 @@ function callHealSelector(field, dom, context) {
     });
 
     req.on('error', reject);
-    req.setTimeout(90000, () => {   // was 15000
+    req.setTimeout(90000, () => {
       req.destroy();
       reject(new Error('/heal-selector timed out'));
     });
@@ -224,98 +317,14 @@ function callHealSelector(field, dom, context) {
   });
 }
 
-// ─── MAIN FILL FUNCTION (Layers 1 → 2 → 3) ───────────────────────────────────
-
-
-async function fillField(page, field, value, stepContext = '') {
-  const cacheKey = getCacheKey(page, field);
-  const cache = loadSelectorCache();
-
-  // ── Layer 4: Selector cache ──────────────────────────────────────────────
-  if (cache[cacheKey]) {
-    try {
-      await applyHealedSelector(page, cache[cacheKey], value);
-      console.log(`[Layer 4] ✓ filled '${field}' using cached selector: ${cache[cacheKey]}`);
-      logHealingEvent({ type: 'fill', field, layer: 4, selector: cache[cacheKey], result: 'pass' });
-      return;
-    } catch {
-      console.log(`[Layer 4] ✗ cached selector for '${field}' no longer works — falling back`);
-      logHealingEvent({ type: 'fill', field, layer: 4, selector: cache[cacheKey], result: 'stale' });
-      delete cache[cacheKey];
-      saveSelectorCache(cache);
-    }
-  }
-
-  // ── Layer 1: Playwright semantic locators ────────────────────────────────
-  const layer1 = [
-    () => page.getByLabel(new RegExp(field, 'i')).fill(value, { timeout: 1500 }),
-    () => page.getByPlaceholder(new RegExp(field, 'i')).fill(value, { timeout: 1500 }),
-  ];
-
-  for (const strategy of layer1) {
-    try {
-      await strategy();
-      console.log(`[Layer 1] ✓ filled '${field}'`);
-      logHealingEvent({ type: 'fill', field, layer: 1, result: 'pass' });
-      return;
-    } catch { /* try next */ }
-  }
-
-  // ── Layer 2: Heuristic attribute fallbacks ───────────────────────────────
-  const layer2Selectors = [
-    `[name="${field}"]`,
-    `[id*="${field}"]`,
-    `[name*="${field}"]`,
-    `input[type="${field === 'password' ? 'password' : 'text'}"]`,
-  ];
-
-  for (const sel of layer2Selectors) {
-    try {
-      const target = page.locator(sel).first();
-      await target.fill(value, { timeout: 1500 });
-      const matchedHtml = await target.evaluate(el => el.outerHTML).catch(() => '');
-      console.log(`[Layer 2] ✓ filled '${field}' via heuristic: ${sel}`);
-      console.log(`[Layer 2]   matched element: ${matchedHtml}`);
-      logHealingEvent({ type: 'fill', field, layer: 2, selector: sel, matchedElement: matchedHtml, result: 'pass' });
-      cache[cacheKey] = sel;
-      saveSelectorCache(cache);
-      return;
-    } catch { /* try next */ }
-  }
-
-  // ── Layer 3: AI healing via FastAPI + Ollama ─────────────────────────────
-  console.log(`[Layer 3] Layers 1 & 2 failed for '${field}' — calling /heal-selector`);
-  try {
-    const dom = await page.locator('form').first().evaluate(el => el.outerHTML).catch(() => page.content());
-    const healedSelector = await callHealSelector(field, dom, stepContext);
-    console.log(`[Layer 3] LLM returned selector: ${healedSelector}`);
-    await applyHealedSelector(page, healedSelector, value);
-    console.log(`[Layer 3] ✓ healed '${field}' with selector: ${healedSelector}`);
-    logHealingEvent({ type: 'fill', field, layer: 3, selector: healedSelector, result: 'pass' });
-    cache[cacheKey] = healedSelector;
-    saveSelectorCache(cache);
-    return;
-  } catch (healError) {
-    console.error(`[Layer 3] ✗ healing failed for '${field}': ${healError.message}`);
-    logHealingEvent({ type: 'fill', field, layer: 3, result: 'fail', details: healError.message });
-  }
-
-  logHealingEvent({ type: 'fill', field, layer: 'none', result: 'fail', details: 'all layers exhausted' });
-  throw new Error(`Could not find input field for "${field}" using layers 1, 2, 3, or cache (Layer 4)`);
-}
-
-// ─── HELPER: assert error visible ────────────────────────────────────────────
-
 async function applyHealedSelector(page, selectorStr, value) {
-  // Strip markdown code fences / language hints, then pick the line
-  // that actually looks like a Playwright locator call.
   let cleaned = selectorStr.replace(/```[\w]*\n?/g, '').replace(/```/g, '').trim();
   const lines = cleaned.split('\n').map(l => l.trim()).filter(Boolean);
   cleaned = lines.find(l =>
     /^(getByLabel|getByPlaceholder|getByRole|getByTestId|getByText|locator)\(/.test(l)
   ) || cleaned;
 
-  const OPTS = { timeout: 5000 }; // fail fast if the healed selector matches nothing
+  const OPTS = { timeout: 5000 }; 
 
   if (cleaned.startsWith('getByLabel(')) {
     const m = cleaned.match(/getByLabel\(['"](.+)['"]\)/);
@@ -343,8 +352,6 @@ async function applyHealedSelector(page, selectorStr, value) {
 
   return await page.locator(cleaned).first().fill(value, OPTS);
 }
-
-// ─── HELPER: assert error visible ────────────────────────────────────────────
 
 async function assertErrorVisible(page, field) {
   const errorLocators = [

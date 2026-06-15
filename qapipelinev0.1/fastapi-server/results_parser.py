@@ -3,7 +3,7 @@ Parses cucumber results.json into feature vectors for the failure classifier.
 """
 
 import json
-from pathlib import Path
+from history_manager import has_failed_before
 
 
 ERROR_TYPE_MAP = [
@@ -30,7 +30,7 @@ def detect_error_type(error_message: str) -> str:
     return "unknown"
 
 
-def parse_results(results_json_path: str, history_path: str = None) -> list[dict]:
+def parse_results(results_json_path: str) -> list[dict]:
     """
     Read results.json and return a list of failure dicts.
     Each dict has:
@@ -39,26 +39,6 @@ def parse_results(results_json_path: str, history_path: str = None) -> list[dict
     """
     with open(results_json_path) as f:
         results = json.load(f)
-
-    # Build history index from previous run
-    history_failures = set()
-    history_total = {}
-    history_failed = {}
-
-    if history_path and Path(history_path).exists():
-        with open(history_path) as f:
-            history = json.load(f)
-        for feature in history:
-            for scenario in feature.get("elements", []):
-                for step in scenario.get("steps", []):
-                    if step.get("hidden"):
-                        continue
-                    name = step.get("name", "")
-                    status = step.get("result", {}).get("status", "")
-                    history_total[name] = history_total.get(name, 0) + 1
-                    if status == "failed":
-                        history_failures.add(name)
-                        history_failed[name] = history_failed.get(name, 0) + 1
 
     failures = []
 
@@ -84,10 +64,6 @@ def parse_results(results_json_path: str, history_path: str = None) -> list[dict
                 error_message = result.get("error_message", "")
                 duration_ns = result.get("duration", 0)
 
-                total = history_total.get(step_name, 1)
-                failed_count = history_failed.get(step_name, 0)
-                failure_rate = failed_count / total if total > 0 else 0.0
-
                 failures.append({
                     # FIX: pass raw error_message as error_type so
                     # extract_features() in failure_classifier.py can do its
@@ -98,8 +74,8 @@ def parse_results(results_json_path: str, history_path: str = None) -> list[dict
                     "healed":                  False,
                     "retry_count":             0,
                     "time_taken_ms":           duration_ns / 1_000_000,
-                    "same_step_failed_before": step_name in history_failures,
-                    "failure_rate":            failure_rate,
+                    "same_step_failed_before": has_failed_before(feature_name, scenario_name, step_name),
+                    "failure_rate":            0.0,
 
                     # metadata — for display in /classify-results response
                     "feature":            feature_name,

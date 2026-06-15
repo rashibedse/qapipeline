@@ -4,30 +4,26 @@
     "elements": [
       {
         "description": "",
-        "id": "user-login;successful-login-with-valid-credentials",
+        "id": "guest-checkout;successful-guest-checkout",
         "keyword": "Scenario",
         "line": 3,
-        "name": "Successful login with valid credentials",
+        "name": "Successful guest checkout",
         "steps": [
           {
             "keyword": "Before",
             "hidden": true,
             "result": {
-              "status": "failed",
-              "duration": 36902899799,
-              "error_message": "Error: function timed out, ensure the promise resolves within 5000 milliseconds\n    at Timeout.<anonymous> (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\node_modules\\@cucumber\\cucumber\\lib\\time.js:64:20)\n    at listOnTimeout (node:internal/timers:588:17)\n    at process.processTimers (node:internal/timers:523:7)"
+              "status": "passed",
+              "duration": 3083995800
             }
           },
           {
             "arguments": [],
             "keyword": "Given ",
             "line": 4,
-            "name": "I am on the login page",
-            "match": {
-              "location": "step-definitions\\universal.steps.js:42"
-            },
+            "name": "I am on the product detail page",
             "result": {
-              "status": "skipped",
+              "status": "undefined",
               "duration": 0
             }
           },
@@ -35,12 +31,9 @@
             "arguments": [],
             "keyword": "When ",
             "line": 5,
-            "name": "I enter a valid email",
-            "match": {
-              "location": "step-definitions\\universal.steps.js:49"
-            },
+            "name": "I add a valid product to the cart",
             "result": {
-              "status": "skipped",
+              "status": "undefined",
               "duration": 0
             }
           },
@@ -48,9 +41,39 @@
             "arguments": [],
             "keyword": "And ",
             "line": 6,
-            "name": "I enter a valid password",
+            "name": "I proceed to checkout",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 7,
+            "name": "I enter a valid shipping address",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "I enter a valid billing address",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "I enter a valid email",
             "match": {
-              "location": "step-definitions\\universal.steps.js:49"
+              "location": "step-definitions\\universal.steps.js:68"
             },
             "result": {
               "status": "skipped",
@@ -60,10 +83,127 @@
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 7,
-            "name": "I click login",
+            "line": 10,
+            "name": "I enter a valid phone number",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "I choose a payment method",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "I click submit order",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 13,
+            "name": "I should see the order confirmation page",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 147491800
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "guest-checkout;invalid-shipping-address-leads-to-error",
+        "keyword": "Scenario",
+        "line": 15,
+        "name": "Invalid shipping address leads to error",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 363407999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 16,
+            "name": "I am on the product detail page",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 17,
+            "name": "I add a valid product to the cart",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 18,
+            "name": "I proceed to checkout",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 19,
+            "name": "I enter an invalid shipping address",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "I enter a valid billing address",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 21,
+            "name": "I enter a valid email",
             "match": {
-              "location": "step-definitions\\universal.steps.js:71"
+              "location": "step-definitions\\universal.steps.js:68"
             },
             "result": {
               "status": "skipped",
@@ -72,11 +212,171 @@
           },
           {
             "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "I enter a valid phone number",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "I choose a payment method",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "I click submit order",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
             "keyword": "Then ",
-            "line": 8,
-            "name": "I should be logged in",
+            "line": 25,
+            "name": "I should see error message for shipping address",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 78035100
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "guest-checkout;invalid-email-leads-to-error",
+        "keyword": "Scenario",
+        "line": 27,
+        "name": "Invalid email leads to error",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 495351499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 28,
+            "name": "I am on the product detail page",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 29,
+            "name": "I add a valid product to the cart",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 30,
+            "name": "I proceed to checkout",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "I enter a valid shipping address",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 32,
+            "name": "I enter a valid billing address",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 33,
+            "name": "I enter an invalid email",
             "match": {
-              "location": "step-definitions\\universal.steps.js:91"
+              "location": "step-definitions\\universal.steps.js:73"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 34,
+            "name": "I enter a valid phone number",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 35,
+            "name": "I choose a payment method",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 36,
+            "name": "I click submit order",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 37,
+            "name": "I should see error message for email",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:136"
             },
             "result": {
               "status": "skipped",
@@ -87,9 +387,362 @@
             "keyword": "After",
             "hidden": true,
             "result": {
+              "status": "passed",
+              "duration": 81986800
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "guest-checkout;missing-payment-method-leads-to-error",
+        "keyword": "Scenario",
+        "line": 39,
+        "name": "Missing payment method leads to error",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 409521299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 40,
+            "name": "I am on the product detail page",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 41,
+            "name": "I add a valid product to the cart",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 42,
+            "name": "I proceed to checkout",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 43,
+            "name": "I enter a valid shipping address",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 44,
+            "name": "I enter a valid billing address",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 45,
+            "name": "I enter a valid email",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:68"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 46,
+            "name": "I enter a valid phone number",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 47,
+            "name": "I do not choose a payment method",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 48,
+            "name": "I click submit order",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 49,
+            "name": "I should see error message for payment method",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 108269999
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "guest-checkout;order-with-no-products-leads-to-cart-empty-error",
+        "keyword": "Scenario",
+        "line": 51,
+        "name": "Order with no products leads to cart empty error",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 389523700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 52,
+            "name": "I am on the product detail page",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 53,
+            "name": "I proceed to checkout without adding any products to the cart",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 54,
+            "name": "I enter a valid shipping address",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 55,
+            "name": "I enter a valid billing address",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 56,
+            "name": "I enter a valid email",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:68"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 57,
+            "name": "I enter a valid phone number",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 58,
+            "name": "I choose a payment method",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 59,
+            "name": "I click submit order",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 60,
+            "name": "I should see error message for empty cart",
+            "result": {
+              "status": "undefined",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 426397000
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "guest-checkout",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Guest Checkout",
+    "tags": [],
+    "uri": "..\\..\\dummysite\\tests\\generated\\guest_checkout.feature"
+  },
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "user-login;successful-login-with-valid-credentials",
+        "keyword": "Scenario",
+        "line": 3,
+        "name": "Successful login with valid credentials",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 411588299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "I am on the login page",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:61"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 201764600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 5,
+            "name": "I enter a valid email",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:68"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 335899500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 6,
+            "name": "I enter a valid password",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:68"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 33744300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 7,
+            "name": "I click login",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 156335800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 8,
+            "name": "I should be logged in",
+            "match": {
+              "location": "step-definitions\\universal.steps.js:110"
+            },
+            "result": {
               "status": "failed",
-              "duration": 2501099,
-              "error_message": "TypeError: Cannot read properties of undefined (reading 'close')\n    at World.<anonymous> (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\step-definitions\\universal.steps.js:17:22)"
+              "duration": 5011323099,
+              "error_message": "Error: function timed out, ensure the promise resolves within 5000 milliseconds\n    at Timeout.<anonymous> (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\node_modules\\@cucumber\\cucumber\\lib\\time.js:64:20)\n    at listOnTimeout (node:internal/timers:588:17)\n    at process.processTimers (node:internal/timers:523:7)"
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 145450600
             }
           }
         ],
@@ -108,7 +761,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 1029681499
+              "duration": 363724400
             }
           },
           {
@@ -117,11 +770,11 @@
             "line": 11,
             "name": "I am on the login page",
             "match": {
-              "location": "step-definitions\\universal.steps.js:42"
+              "location": "step-definitions\\universal.steps.js:61"
             },
             "result": {
               "status": "passed",
-              "duration": 107113799
+              "duration": 61320799
             }
           },
           {
@@ -130,11 +783,11 @@
             "line": 12,
             "name": "I enter an invalid email",
             "match": {
-              "location": "step-definitions\\universal.steps.js:54"
+              "location": "step-definitions\\universal.steps.js:73"
             },
             "result": {
               "status": "passed",
-              "duration": 267671699
+              "duration": 188077100
             }
           },
           {
@@ -143,11 +796,11 @@
             "line": 13,
             "name": "I enter a valid password",
             "match": {
-              "location": "step-definitions\\universal.steps.js:49"
+              "location": "step-definitions\\universal.steps.js:68"
             },
             "result": {
               "status": "passed",
-              "duration": 32659999
+              "duration": 18615999
             }
           },
           {
@@ -156,11 +809,11 @@
             "line": 14,
             "name": "I click login",
             "match": {
-              "location": "step-definitions\\universal.steps.js:71"
+              "location": "step-definitions\\universal.steps.js:90"
             },
             "result": {
               "status": "passed",
-              "duration": 458848200
+              "duration": 107259700
             }
           },
           {
@@ -169,12 +822,12 @@
             "line": 15,
             "name": "I should see error message for email",
             "match": {
-              "location": "step-definitions\\universal.steps.js:117"
+              "location": "step-definitions\\universal.steps.js:136"
             },
             "result": {
               "status": "failed",
-              "duration": 47736400,
-              "error_message": "Error: Expected an error message for \"email\" but none was visible\n    at assertErrorVisible (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\step-definitions\\universal.steps.js:172:9)\n    at async World.<anonymous> (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\step-definitions\\universal.steps.js:118:3)"
+              "duration": 43614100,
+              "error_message": "Error: Expected an error message for \"email\" but none was visible\n    at assertErrorVisible (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\step-definitions\\universal.steps.js:191:9)\n    at async World.<anonymous> (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\step-definitions\\universal.steps.js:137:3)"
             }
           },
           {
@@ -182,7 +835,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 132984799
+              "duration": 104803200
             }
           }
         ],
@@ -201,7 +854,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 452533300
+              "duration": 343194999
             }
           },
           {
@@ -210,11 +863,11 @@
             "line": 18,
             "name": "I am on the login page",
             "match": {
-              "location": "step-definitions\\universal.steps.js:42"
+              "location": "step-definitions\\universal.steps.js:61"
             },
             "result": {
               "status": "passed",
-              "duration": 66591899
+              "duration": 55381400
             }
           },
           {
@@ -223,11 +876,11 @@
             "line": 19,
             "name": "I enter a valid email",
             "match": {
-              "location": "step-definitions\\universal.steps.js:49"
+              "location": "step-definitions\\universal.steps.js:68"
             },
             "result": {
               "status": "passed",
-              "duration": 239469499
+              "duration": 185887600
             }
           },
           {
@@ -236,11 +889,11 @@
             "line": 20,
             "name": "I enter an invalid password",
             "match": {
-              "location": "step-definitions\\universal.steps.js:54"
+              "location": "step-definitions\\universal.steps.js:73"
             },
             "result": {
               "status": "passed",
-              "duration": 27083999
+              "duration": 16308000
             }
           },
           {
@@ -249,11 +902,11 @@
             "line": 21,
             "name": "I click login",
             "match": {
-              "location": "step-definitions\\universal.steps.js:71"
+              "location": "step-definitions\\universal.steps.js:90"
             },
             "result": {
               "status": "passed",
-              "duration": 87693500
+              "duration": 72763100
             }
           },
           {
@@ -262,12 +915,11 @@
             "line": 22,
             "name": "I should see error message for password",
             "match": {
-              "location": "step-definitions\\universal.steps.js:117"
+              "location": "step-definitions\\universal.steps.js:136"
             },
             "result": {
-              "status": "failed",
-              "duration": 31974099,
-              "error_message": "Error: Expected an error message for \"password\" but none was visible\n    at assertErrorVisible (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\step-definitions\\universal.steps.js:172:9)\n    at async World.<anonymous> (D:\\VSCODE\\qapipeline\\qapipelinev0.1\\cucumber-runner\\step-definitions\\universal.steps.js:118:3)"
+              "status": "passed",
+              "duration": 6233799
             }
           },
           {
@@ -275,7 +927,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 99540899
+              "duration": 108374499
             }
           }
         ],
