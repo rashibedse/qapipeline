@@ -1,0 +1,642 @@
+[
+  {
+    "timestamp": "2026-06-15T06:52:36.181Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T06:52:36.196Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T06:52:38.587Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T06:52:38.602Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T06:52:38.677Z",
+    "type": "assertion",
+    "step": "error message for email",
+    "result": "pass",
+    "details": "Invalid credentials"
+  },
+  {
+    "timestamp": "2026-06-15T06:52:39.120Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T06:52:39.129Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T06:52:39.225Z",
+    "type": "assertion",
+    "step": "error message for password",
+    "result": "pass",
+    "details": "Invalid credentials"
+  },
+  {
+    "timestamp": "2026-06-15T06:58:00.708Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 2,
+    "selector": "[name=\"email\"]",
+    "matchedElement": "<input type=\"email\" id=\"email\" name=\"email\" placeholder=\"you@example.com\" required=\"\">",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T06:58:00.724Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T06:58:02.870Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "[name=\"email\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T06:58:02.880Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T06:58:02.962Z",
+    "type": "assertion",
+    "step": "error message for email",
+    "result": "pass",
+    "details": "Invalid credentials"
+  },
+  {
+    "timestamp": "2026-06-15T06:58:03.341Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "[name=\"email\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T06:58:03.352Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T06:58:03.437Z",
+    "type": "assertion",
+    "step": "error message for password",
+    "result": "pass",
+    "details": "Invalid credentials"
+  },
+  {
+    "timestamp": "2026-06-15T07:04:47.309Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T07:05:11.622Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T07:05:11.647Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T07:05:19.955Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T07:05:44.063Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T07:05:44.064Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T07:05:45.124Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T07:06:09.175Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T07:06:09.176Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T07:16:34.128Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T07:17:05.295Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T07:17:36.231Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T07:18:13.244Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T07:18:13.245Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T07:18:44.383Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T07:18:44.384Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T07:19:15.285Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T07:19:15.287Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T07:34:10.370Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T07:34:44.004Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T07:35:15.186Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T07:35:49.469Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T07:35:49.470Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T07:36:23.104Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T07:36:23.105Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T07:36:54.238Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T07:36:54.242Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T11:24:02.757Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:24:33.540Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:25:04.468Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:25:42.225Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T11:25:42.226Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T11:26:12.607Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T11:26:12.608Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T11:26:43.556Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T11:26:43.557Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T11:29:36.638Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:31:16.916Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "locator.fill: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('[name=\"password\"]').first()\u001b[22m\n"
+  },
+  {
+    "timestamp": "2026-06-15T11:31:16.925Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T11:31:18.916Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:32:11.476Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "locator.fill: Unexpected token \"locator(\" while parsing css selector \"plaintext\nlocator('input[type=\"password\"]')\". Did you mean to CSS.escape it?\nCall log:\n\u001b[2m  - waiting for plaintext\u001b[22m\n\u001b[2mlocator('input[type=\"password\"]') >> nth=0\u001b[22m\n"
+  },
+  {
+    "timestamp": "2026-06-15T11:32:11.495Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T11:32:16.384Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:33:56.593Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "locator.fill: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('[name=\"password\"]').first()\u001b[22m\n"
+  },
+  {
+    "timestamp": "2026-06-15T11:33:56.610Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T11:38:16.201Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:39:56.360Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T11:39:56.381Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T11:40:08.872Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:41:48.893Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T11:41:48.907Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T11:42:01.454Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:43:43.080Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 3,
+    "result": "fail",
+    "details": "/heal-selector timed out"
+  },
+  {
+    "timestamp": "2026-06-15T11:43:43.296Z",
+    "type": "fill",
+    "field": "password",
+    "layer": "none",
+    "result": "fail",
+    "details": "all layers exhausted"
+  },
+  {
+    "timestamp": "2026-06-15T11:49:10.786Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "[name=\"email\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:49:10.815Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 4,
+    "selector": "getByPlaceholder('Enter your secret')",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:49:19.546Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "[name=\"email\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:49:19.561Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 4,
+    "selector": "getByPlaceholder('Enter your secret')",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:49:20.089Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "[name=\"email\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:49:20.099Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 4,
+    "selector": "getByPlaceholder('Enter your secret')",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:59:05.863Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "[name=\"email\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:59:05.879Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 4,
+    "selector": "getByPlaceholder('Enter your secret')",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:59:08.131Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "[name=\"email\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:59:08.144Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 4,
+    "selector": "getByPlaceholder('Enter your secret')",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:59:08.211Z",
+    "type": "assertion",
+    "step": "error message for email",
+    "result": "pass",
+    "details": "Invalid credentials"
+  },
+  {
+    "timestamp": "2026-06-15T11:59:08.652Z",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "[name=\"email\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:59:08.663Z",
+    "type": "fill",
+    "field": "password",
+    "layer": 4,
+    "selector": "getByPlaceholder('Enter your secret')",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-15T11:59:08.721Z",
+    "type": "assertion",
+    "step": "error message for password",
+    "result": "pass",
+    "details": "Invalid credentials"
+  }
+]

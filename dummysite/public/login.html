@@ -25,9 +25,13 @@
           <input type="email" id="email" name="email" placeholder="you@example.com" required>
         </div>
         <div class="form-group">
+  <label for="field2">Secret Key</label>
+  <input type="text" id="field2" name="field2" placeholder="Enter your secret" required>
+</div>
+        <!-- <div class="form-group">
           <label for="password">Password</label>
           <input type="password" id="password" name="password" placeholder="Enter your password" required>
-        </div>
+        </div> -->
         <div id="errorMessage" class="error-message hidden"></div>
         <button type="submit" class="btn btn-primary btn-full">Login</button>
       </form>
@@ -49,7 +53,9 @@
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('email').value;
-      const password = document.getElementById('password').value;
+      // const password = document.getElementById('password').value;
+      const password = document.getElementById('field2').value;
+
       const errorDiv = document.getElementById('errorMessage');
       
       try {

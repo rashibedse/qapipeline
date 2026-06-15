@@ -1,0 +1,5 @@
+{
+  "field": "password",
+  "dom": "<html><body><input id=\"field2\" name=\"field2\" placeholder=\"Enter your secret\"></body></html>",
+  "context": "I enter a valid password"
+}

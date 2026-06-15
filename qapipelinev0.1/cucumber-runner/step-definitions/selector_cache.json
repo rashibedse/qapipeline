@@ -1,0 +1,4 @@
+{
+  "/login.html::email": "[name=\"email\"]",
+  "/login.html::password": "getByPlaceholder('Enter your secret')"
+}
