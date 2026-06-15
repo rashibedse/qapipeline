@@ -9,8 +9,11 @@ from pathlib import Path
 from prompts.gherkin_prompt import build_gherkin_prompt
 from prompts.steps_prompt import build_steps_prompt
 import json
+import uuid
+from datetime import datetime
 from classifier.failure_classifier import FailureClassifier
 from classifier.synthetic_data_generator import SyntheticDataGenerator
+from history_manager import append_failure
 
 app = FastAPI()
 
@@ -107,7 +110,7 @@ async def generate_tests(request: GenerateRequest):
         filename = request.feature_name.lower().replace(" ", "_") + ".feature"
         filepath = os.path.join(OUTPUT_DIR, filename)
 
-        with open(filepath, "w") as f:
+        with open(filepath, "w", encoding="utf-8") as f:
             f.write(raw)
 
         return {"status": "success", "file": filepath, "gherkin": raw}
@@ -132,7 +135,7 @@ async def generate_steps(request: GenerateStepsRequest):
         filename = request.feature_name.lower().replace(" ", "_") + ".steps.js"
         filepath = os.path.join(STEPS_DIR, filename)
 
-        with open(filepath, "w") as f:
+        with open(filepath, "w", encoding="utf-8") as f:
             f.write(raw)
 
         return {"status": "success", "file": filepath, "steps": raw}
@@ -154,7 +157,7 @@ async def generate_synthetic_data_endpoint(num_samples: int = 500):
         output_path = os.path.join(os.path.dirname(__file__), "classifier/data/synthetic_failures.json")
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
-        with open(output_path, "w") as f:
+        with open(output_path, "w", encoding="utf-8") as f:
             json.dump(samples, f, indent=2)
 
         return {
@@ -301,7 +304,7 @@ async def generate_universal_steps(request: GenerateUniversalRequest):
             "universal.steps.js"
         )
         os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        with open(out_path, "w") as f:
+        with open(out_path, "w", encoding="utf-8") as f:
             f.write(steps_js)
 
         return {
@@ -327,14 +330,9 @@ RESULTS_PATH = os.getenv(
     "RESULTS_PATH",
     str(BASE_DIR / "qapipelinev0.1/cucumber-runner/results.json")
 )
-HISTORY_PATH = os.getenv(
-    "HISTORY_PATH",
-    str(BASE_DIR / "qapipelinev0.1/cucumber-runner/results_history.json")
-)
 
 class ClassifyResultsRequest(BaseModel):
     results_path: str | None = None   # override default path
-    history_path: str | None = None   # optional previous run for same_step_failed_before
 
 @app.post("/classify-results")
 async def classify_results_endpoint(request: ClassifyResultsRequest = ClassifyResultsRequest()):
@@ -343,14 +341,14 @@ async def classify_results_endpoint(request: ClassifyResultsRequest = ClassifyRe
     and classify each one using the trained RandomForest classifier.
     """
     try:
+        run_id = str(uuid.uuid4())
         results_file = request.results_path or RESULTS_PATH
-        history_file = request.history_path or HISTORY_PATH
 
         if not os.path.exists(results_file):
             return {"status": "error", "message": f"results.json not found at {results_file}"}
 
         # Step 1: parse results.json into classifier feature dicts
-        failures = parse_results(results_file, history_file)
+        failures = parse_results(results_file)
 
         if not failures:
             return {
@@ -386,6 +384,22 @@ async def classify_results_endpoint(request: ClassifyResultsRequest = ClassifyRe
             label = result.get("classification", "unknown")
             summary[label] = summary.get(label, 0) + 1
 
+            append_failure({
+                "run_id":         run_id,
+                "timestamp":      datetime.now().isoformat(),
+                "feature":        failure["feature"],
+                "scenario":       failure["scenario"],
+                "step_name":      failure["step"],
+                "step_index":     failure["step_index"],
+                "status":         "failed",
+                "error_type":     failure["error_type_display"],
+                "healed":         failure["healed"],
+                "healing_layer":  "none",
+                "retry_count":    failure["retry_count"],
+                "time_taken_ms":  failure["time_taken_ms"],
+                "classification": label,
+            })
+
             error_msg = failure["error_message"]
             classifications.append({
                 # metadata
@@ -401,12 +415,6 @@ async def classify_results_endpoint(request: ClassifyResultsRequest = ClassifyRe
                 "confidence":     round(result.get("confidence", 0.0), 3),
                 "scores":         {k: round(v, 3) for k, v in result.get("scores", {}).items()},
             })
-
-        # Step 3: save results history for next run's same_step_failed_before
-        with open(results_file) as f:
-            current_results = json.load(f)
-        with open(HISTORY_PATH, "w") as f:
-            json.dump(current_results, f)
 
         return {
             "status": "success",

@@ -1,0 +1,32 @@
+[
+  {
+    "run_id": "aa8c9358-6043-4a5a-9ace-4749655474a5",
+    "timestamp": "2026-06-15T15:20:25.796478",
+    "feature": "User Login",
+    "scenario": "Failed login with invalid email",
+    "step_name": "I should see error message for email",
+    "step_index": 4,
+    "status": "failed",
+    "error_type": "assertion",
+    "healed": false,
+    "healing_layer": "none",
+    "retry_count": 0,
+    "time_taken_ms": 47.7364,
+    "classification": "regression"
+  },
+  {
+    "run_id": "aa8c9358-6043-4a5a-9ace-4749655474a5",
+    "timestamp": "2026-06-15T15:20:25.848276",
+    "feature": "User Login",
+    "scenario": "Failed login with invalid password",
+    "step_name": "I should see error message for password",
+    "step_index": 4,
+    "status": "failed",
+    "error_type": "assertion",
+    "healed": false,
+    "healing_layer": "none",
+    "retry_count": 0,
+    "time_taken_ms": 31.974099,
+    "classification": "regression"
+  }
+]

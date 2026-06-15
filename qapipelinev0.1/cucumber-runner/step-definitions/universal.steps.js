@@ -1,17 +1,10 @@
 const { Given, When, Then, Before, After } = require('@cucumber/cucumber');
 const { chromium } = require('playwright');
-const https = require('http'); // for calling FastAPI /heal-selector
 
 const BASE_URL = process.env.BASE_URL || 'http://localhost:3000';
-const FASTAPI_URL = process.env.FASTAPI_URL || 'http://localhost:8000';
 
 const HEADLESS = process.env.HEADLESS !== 'false';
 const SLOW_MO  = parseInt(process.env.SLOW_MO || '0');
-
-
-//added timeout
-const { setDefaultTimeout } = require('@cucumber/cucumber');
-setDefaultTimeout(20000);
 
 // ─── LIFECYCLE ────────────────────────────────────────────────────────────────
 
@@ -24,24 +17,43 @@ After(async function () {
   await this.browser.close();
 });
 
-// ─── VALUE MAPS ───────────────────────────────────────────────────────────────
+// ─── VALUE MAPS (auto-generated from page HTML) ───────────────────────────────
 
 const VALID_VALUES = {
   "email": "demo@techmart.com",
-  "password": "demo123",   
-  "username": "testuser"
+  "password": "Demo123!",
+  "name": "Test User",
+  "firstname": "Test",
+  "lastname": "User",
+  "phone": "9876543210",
+  "address": "123 Test Street",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "zip": "400001",
+  "cardnumber": "4111111111111111",
+  "cvv": "123"
 };
 
 const INVALID_VALUES = {
-  "email": "wrong@example.com",   // was "notanemail" — passes HTML5 format check, fails backend auth
+  "email": "notanemail",
   "password": "x",
-  "username": ""
+  "name": "",
+  "firstname": "",
+  "lastname": "",
+  "phone": "abc",
+  "zip": "abc",
+  "cardnumber": "1234",
+  "cvv": "99"
 };
 
-// ─── PAGE PATHS ───────────────────────────────────────────────────────────────
+// ─── PAGE PATHS (auto-generated from page HTML) ───────────────────────────────
 
 const PAGE_PATHS = {
-  "login": "login"
+  "login": "login",
+  "registration": "register",
+  "cart": "cart",
+  "checkout": "checkout",
+  "index": "index"
 };
 
 // ─── GIVEN ────────────────────────────────────────────────────────────────────
@@ -55,24 +67,24 @@ Given('I am on the {word} page', async function (pageName) {
 
 When('I enter a valid {word}', async function (field) {
   const value = VALID_VALUES[field] ?? 'test_value';
-  await fillField(this.page, field, value, `I enter a valid ${field}`);
+  await fillField(this.page, field, value);
 });
 
 When('I enter an invalid {word}', async function (field) {
   const value = INVALID_VALUES[field] ?? 'invalid_value';
-  await fillField(this.page, field, value, `I enter an invalid ${field}`);
+  await fillField(this.page, field, value);
 });
 
 When('I enter a valid {string}', async function (field) {
   const key = field.toLowerCase().replace(/\s+/g, '');
   const value = VALID_VALUES[key] ?? VALID_VALUES[field] ?? 'test_value';
-  await fillField(this.page, field, value, `I enter a valid ${field}`);
+  await fillField(this.page, field, value);
 });
 
 When('I enter an invalid {string}', async function (field) {
   const key = field.toLowerCase().replace(/\s+/g, '');
   const value = INVALID_VALUES[key] ?? INVALID_VALUES[field] ?? 'invalid_value';
-  await fillField(this.page, field, value, `I enter an invalid ${field}`);
+  await fillField(this.page, field, value);
 });
 
 When('I click {word}', async function (action) {
@@ -137,128 +149,31 @@ Then('I should see an error message for {word}', async function (field) {
   await assertErrorVisible(this.page, field);
 });
 
-// ─── HELPER: call FastAPI /heal-selector ─────────────────────────────────────
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
 
-function callHealSelector(field, dom, context) {
-  return new Promise((resolve, reject) => {
-    const body = JSON.stringify({ field, dom, context });
-    const options = {
-      hostname: 'localhost',
-      port: 8000,
-      path: '/heal-selector',
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(body),
-      },
-    };
-
-    const req = https.request(options, (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        try {
-          const parsed = JSON.parse(data);
-          if (parsed.status === 'success') {
-            resolve(parsed.selector);
-          } else {
-            reject(new Error(parsed.message || 'heal-selector failed'));
-          }
-        } catch {
-          reject(new Error('Invalid JSON from /heal-selector'));
-        }
-      });
-    });
-
-    req.on('error', reject);
-    req.setTimeout(15000, () => {
-      req.destroy();
-      reject(new Error('/heal-selector timed out'));
-    });
-    req.write(body);
-    req.end();
-  });
-}
-
-// ─── HELPER: apply a selector string returned by the LLM ─────────────────────
-
-async function applyHealedSelector(page, selectorStr, value) {
-  // The LLM returns strings like:
-  //   getByLabel('Email')
-  //   getByPlaceholder('Enter email')
-  //   locator('[name="email"]')
-  // We eval these against the page object safely.
-
-  if (selectorStr.startsWith('getByLabel(')) {
-    const match = selectorStr.match(/getByLabel\(['"](.+)['"]\)/);
-    if (match) return await page.getByLabel(match[1]).fill(value);
-  }
-  if (selectorStr.startsWith('getByPlaceholder(')) {
-    const match = selectorStr.match(/getByPlaceholder\(['"](.+)['"]\)/);
-    if (match) return await page.getByPlaceholder(match[1]).fill(value);
-  }
-  if (selectorStr.startsWith('locator(')) {
-    const match = selectorStr.match(/locator\(['"](.+)['"]\)/);
-    if (match) return await page.locator(match[1]).first().fill(value);
-  }
-
-  // Last resort: treat it as a raw CSS selector
-  return await page.locator(selectorStr).first().fill(value);
-}
-
-// ─── MAIN FILL FUNCTION (Layers 1 → 2 → 3) ───────────────────────────────────
-
-// near the top
-setDefaultTimeout(30000); // was 20000 — gives room for 6×1.5s fallbacks + 15s heal-selector call
-
-async function fillField(page, field, value, stepContext = '') {
-  // ── Layer 1: Playwright semantic locators ────────────────────────────────
-  const layer1 = [
-    () => page.getByLabel(new RegExp(field, 'i')).fill(value, { timeout: 1500 }),
-    () => page.getByPlaceholder(new RegExp(field, 'i')).fill(value, { timeout: 1500 }),
+async function fillField(page, field, value) {
+  // Layer 1: Playwright semantic locators
+  const strategies = [
+    () => page.getByLabel(new RegExp(field, 'i')).fill(value),
+    () => page.getByPlaceholder(new RegExp(field, 'i')).fill(value),
+    // Layer 2: Heuristic attribute fallbacks
+    () => page.locator(`[name="${field}"]`).fill(value),
+    () => page.locator(`[id*="${field}"]`).fill(value),
+    () => page.locator(`[name*="${field}"]`).fill(value),
+    () => page.locator(`input[type="${field === 'password' ? 'password' : 'text'}"]`).first().fill(value),
   ];
 
-  for (const strategy of layer1) {
+  for (const strategy of strategies) {
     try {
       await strategy();
-      console.log(`[Layer 1] ✓ filled '${field}'`);
       return;
-    } catch { /* try next */ }
+    } catch {
+      // try next
+    }
   }
 
-  // ── Layer 2: Heuristic attribute fallbacks ───────────────────────────────
-  const layer2 = [
-    () => page.locator(`[name="${field}"]`).fill(value, { timeout: 1500 }),
-    () => page.locator(`[id*="${field}"]`).fill(value, { timeout: 1500 }),
-    () => page.locator(`[name*="${field}"]`).fill(value, { timeout: 1500 }),
-    () => page.locator(`input[type="${field === 'password' ? 'password' : 'text'}"]`).first().fill(value, { timeout: 1500 }),
-  ];
-
-  for (const strategy of layer2) {
-    try {
-      await strategy();
-      console.log(`[Layer 2] ✓ filled '${field}' via heuristic`);
-      return;
-    } catch { /* try next */ }
-  }
-
-  // ── Layer 3: AI healing via FastAPI + Ollama (unchanged) ─────────────────
-  console.log(`[Layer 3] Layers 1 & 2 failed for '${field}' — calling /heal-selector`);
-  try {
-    const dom = await page.content();
-    const healedSelector = await callHealSelector(field, dom, stepContext);
-    console.log(`[Layer 3] LLM returned selector: ${healedSelector}`);
-    await applyHealedSelector(page, healedSelector, value);
-    console.log(`[Layer 3] ✓ healed '${field}' with selector: ${healedSelector}`);
-    return;
-  } catch (healError) {
-    console.error(`[Layer 3] ✗ healing failed for '${field}': ${healError.message}`);
-  }
-
-  throw new Error(`Could not find input field for "${field}" using layers 1, 2, or 3 (AI healing)`);
+  throw new Error(`Could not find input field for "${field}" using any locator strategy`);
 }
-
-// ─── HELPER: assert error visible ────────────────────────────────────────────
 
 async function assertErrorVisible(page, field) {
   const errorLocators = [
@@ -269,10 +184,8 @@ async function assertErrorVisible(page, field) {
   ];
 
   for (const locator of errorLocators) {
-    try {
-      await locator.first().waitFor({ state: 'visible', timeout: 3000 });
-      return;
-    } catch { /* try next locator */ }
+    const visible = await locator.isVisible().catch(() => false);
+    if (visible) return;
   }
 
   throw new Error(`Expected an error message for "${field}" but none was visible`);
