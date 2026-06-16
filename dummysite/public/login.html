@@ -24,6 +24,10 @@
           <label for="email">Email Address</label>
           <input type="email" id="email" name="email" placeholder="you@example.com" required>
         </div>
+        <!-- <div class="form-group">
+  <label for="field2">Secret Key</label>
+  <input type="text" id="field2" name="field2" placeholder="Enter your secret" required>
+</div> -->
         <div class="form-group">
           <label for="password">Password</label>
           <input type="password" id="password" name="password" placeholder="Enter your password" required>
@@ -50,6 +54,8 @@
       e.preventDefault();
       const email = document.getElementById('email').value;
       const password = document.getElementById('password').value;
+      // const password = document.getElementById('field2').value;
+
       const errorDiv = document.getElementById('errorMessage');
       
       try {
