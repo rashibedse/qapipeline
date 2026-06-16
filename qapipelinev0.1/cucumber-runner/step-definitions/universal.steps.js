@@ -150,6 +150,96 @@ When('I click the {string} button', async function (action) {
   await this.page.locator('button[type="submit"]').first().click();
 });
 
+// ─── CHECKOUT STEP DEFINITIONS ───────────────────────────────────────────────
+
+Given('I am on the product detail page', async function () {
+  // TechMart has no separate product detail page — products live on the index grid
+  await this.page.goto(`${BASE_URL}/index.html`, { waitUntil: 'load' });
+});
+
+When('I add a valid product to the cart', async function () {
+  // Products load async — wait for at least one Add to Cart button to appear
+  await this.page.waitForSelector('.add-to-cart-btn:not([disabled])', { timeout: 5000 });
+  await this.page.locator('.add-to-cart-btn:not([disabled])').first().click();
+  // Wait for toast confirmation that item was added
+  await this.page.waitForSelector('.toast:not(.hidden)', { timeout: 3000 }).catch(() => {});
+});
+
+When('I proceed to checkout', async function () {
+  await this.page.goto(`${BASE_URL}/cart.html`, { waitUntil: 'load' });
+  // Wait for cart to load and checkout button to be visible
+  await this.page.waitForSelector('#checkoutBtn', { timeout: 5000 });
+  await this.page.locator('#checkoutBtn').click();
+  await this.page.waitForURL(/checkout\.html/, { timeout: 5000 });
+});
+
+When('I enter a valid shipping address', async function () {
+  await fillField(this.page, 'firstName', 'Test', 'shipping firstName');
+  await fillField(this.page, 'lastName', 'User', 'shipping lastName');
+  await fillField(this.page, 'address', '123 Main Street', 'shipping address');
+  await fillField(this.page, 'city', 'Mumbai', 'shipping city');
+  await this.page.locator('#state').selectOption('CA');
+  await fillField(this.page, 'zip', '12345', 'shipping zip');
+});
+
+When('I enter an invalid shipping address', async function () {
+  await fillField(this.page, 'firstName', '', 'invalid shipping firstName');
+  await fillField(this.page, 'lastName', '', 'invalid shipping lastName');
+  await fillField(this.page, 'address', '', 'invalid shipping address');
+  await fillField(this.page, 'city', '', 'invalid shipping city');
+  // Leave state unselected and zip empty
+});
+
+When('I enter a valid billing address', async function () {
+  // TechMart checkout has no separate billing address section
+  // Billing = same as shipping; this step is a no-op
+  console.log('[Step] "I enter a valid billing address" — no separate billing form in TechMart, skipping');
+});
+
+When('I enter a valid phone number', async function () {
+  await fillField(this.page, 'phone', '9876543210', 'phone number');
+});
+
+When('I choose a payment method', async function () {
+  await fillField(this.page, 'cardName', 'Test User', 'cardName');
+  await fillField(this.page, 'cardNumber', '4111111111111111', 'cardNumber');
+  await fillField(this.page, 'expiry', '12/26', 'expiry');
+  await fillField(this.page, 'cvv', '123', 'cvv');
+});
+
+When('I do not choose a payment method', async function () {
+  // Intentionally leave all card fields empty to trigger validation
+  console.log('[Step] Skipping payment fields intentionally');
+});
+
+When('I click submit order', async function () {
+  await this.page.locator('#placeOrderBtn').click();
+});
+
+When('I proceed to checkout without adding any products to the cart', async function () {
+  // Go directly to checkout — loadOrderSummary() will redirect to cart if empty
+  await this.page.goto(`${BASE_URL}/checkout.html`, { waitUntil: 'load' });
+});
+
+Then('I should see the order confirmation page', async function () {
+  await this.page.locator('#orderConfirmation').waitFor({ state: 'visible', timeout: 5000 });
+});
+
+Then('I should see error message for shipping address', async function () {
+  await assertErrorVisible(this.page, 'shipping address');
+});
+
+Then('I should see error message for payment method', async function () {
+  await assertErrorVisible(this.page, 'payment method');
+});
+
+Then('I should see error message for empty cart', async function () {
+  // loadOrderSummary() redirects to cart.html if cart is empty
+  await this.page.waitForURL(/cart\.html/, { timeout: 5000 });
+  const emptyMsg = this.page.locator('#emptyCart');
+  await emptyMsg.waitFor({ state: 'visible', timeout: 3000 });
+});
+
 // ─── THEN ─────────────────────────────────────────────────────────────────────
 
 Then('I should be logged in', async function () {
