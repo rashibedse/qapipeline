@@ -68,7 +68,7 @@ After(async function () {
 
 const VALID_VALUES = {
   "email": "demo@techmart.com",
-  "password": "Demo123!",
+  "password": "demo123",
   "name": "Test User",
   "firstname": "Test",
   "lastname": "User",
@@ -82,7 +82,7 @@ const VALID_VALUES = {
 };
 
 const INVALID_VALUES = {
-  "email": "notanemail",
+"email": "wrong@example.com",
   "password": "x",
   "name": "",
   "firstname": "",

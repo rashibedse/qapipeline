@@ -1,0 +1,37 @@
+# Node
+node_modules/
+
+# Test runtime artifacts
+qapipelinev0.1/cucumber-runner/step-definitions/selector_cache.json
+qapipelinev0.1/cucumber-runner/step-definitions/healing_log.json
+
+# Playwright
+cucumber-runner/test-results/
+cucumber-runner/playwright-report/
+
+# Python (FastAPI + classifier)
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Ollama / model artifacts
+*.gguf
+*.bin
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Env
+.env
+.env.local
