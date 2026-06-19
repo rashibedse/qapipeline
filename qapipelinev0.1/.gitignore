@@ -1,6 +1,9 @@
 # Node
 node_modules/
 
+cucumber-runner/node_modules/
+
+
 # Test runtime artifacts
 qapipelinev0.1/cucumber-runner/step-definitions/selector_cache.json
 qapipelinev0.1/cucumber-runner/step-definitions/healing_log.json
