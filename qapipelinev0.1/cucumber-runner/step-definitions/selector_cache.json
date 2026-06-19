@@ -1,1 +1,8 @@
-{}
+{
+  "/checkout.html::firstName": "[name=\"firstName\"]",
+  "/checkout.html::lastName": "[name=\"lastName\"]",
+  "/checkout.html::email": "input[type=\"text\"]",
+  "/checkout.html::cardName": "[name=\"cardName\"]",
+  "/checkout.html::cardNumber": "[name=\"cardNumber\"]",
+  "/checkout.html::expiry": "[name=\"expiry\"]"
+}

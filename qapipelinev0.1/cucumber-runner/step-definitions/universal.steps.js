@@ -2,15 +2,19 @@ const { Given, When, Then, Before, After, setDefaultTimeout } = require('@cucumb
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
-const https = require('http'); // FastAPI runs on plain HTTP
+const https = require('http');
+const crypto = require('crypto');
 const BASE_URL = process.env.BASE_URL || 'http://localhost:3000';
 const CACHE_FILE = path.join(__dirname, 'selector_cache.json');
 const HEALING_LOG_FILE = path.join(__dirname, 'healing_log.json');
+const RUN_META_FILE = path.join(__dirname, '..', 'run_meta.json');
 
 const HEADLESS = process.env.HEADLESS !== 'false';
 const SLOW_MO = parseInt(process.env.SLOW_MO || '0');
 
-setDefaultTimeout(100000); // must be > callHealSelector's 90000ms timeout
+let CURRENT_RUN_ID = null;
+
+setDefaultTimeout(100000);
 
 // ─── CACHE & LOGGING HELPERS ─────────────────────────────────────────────────
 
@@ -41,7 +45,11 @@ function logHealingEvent(event) {
     log = JSON.parse(fs.readFileSync(HEALING_LOG_FILE, 'utf-8'));
   } catch { /* first run, file doesn't exist yet */ }
 
-  log.push({ timestamp: new Date().toISOString(), ...event });
+  log.push({
+    timestamp: new Date().toISOString(),
+    run_id: CURRENT_RUN_ID,
+    ...event,
+  });
 
   try {
     fs.writeFileSync(HEALING_LOG_FILE, JSON.stringify(log, null, 2), 'utf-8');
@@ -53,6 +61,8 @@ function logHealingEvent(event) {
 // ─── LIFECYCLE ────────────────────────────────────────────────────────────────
 
 Before(async function () {
+  CURRENT_RUN_ID = crypto.randomUUID();
+  fs.writeFileSync(RUN_META_FILE, JSON.stringify({ run_id: CURRENT_RUN_ID }));
   this.browser = await chromium.launch({ headless: HEADLESS, slowMo: SLOW_MO });
   this.page = await this.browser.newPage();
 });

@@ -13,7 +13,7 @@ import uuid
 from datetime import datetime
 from classifier.failure_classifier import FailureClassifier
 from classifier.synthetic_data_generator import SyntheticDataGenerator
-from history_manager import append_failure
+from history_manager import append_failure, append_run, load_history
 
 app = FastAPI()
 
@@ -324,12 +324,14 @@ async def generate_universal_steps(request: GenerateUniversalRequest):
 
 # ============ RESULTS.JSON → CLASSIFIER ============
 
-from results_parser import parse_results
+from results_parser import parse_results, enrich_failures_with_healing, compute_run_summary
 
 RESULTS_PATH = os.getenv(
     "RESULTS_PATH",
     str(BASE_DIR / "qapipelinev0.1/cucumber-runner/results.json")
 )
+HEALING_LOG_PATH = str(BASE_DIR / "qapipelinev0.1/cucumber-runner/step-definitions/healing_log.json")
+RUN_META_PATH = str(BASE_DIR / "qapipelinev0.1/cucumber-runner/run_meta.json")
 
 class ClassifyResultsRequest(BaseModel):
     results_path: str | None = None   # override default path
@@ -338,40 +340,77 @@ class ClassifyResultsRequest(BaseModel):
 async def classify_results_endpoint(request: ClassifyResultsRequest = ClassifyResultsRequest()):
     """
     Parse results.json from the cucumber runner, extract failed steps,
-    and classify each one using the trained RandomForest classifier.
+    classify each one using the trained RandomForest classifier,
+    and persist the run with summary + enriched classifications.
     """
     try:
-        run_id = str(uuid.uuid4())
         results_file = request.results_path or RESULTS_PATH
 
         if not os.path.exists(results_file):
             return {"status": "error", "message": f"results.json not found at {results_file}"}
 
-        # Step 1: parse results.json into classifier feature dicts
-        failures = parse_results(results_file)
+        # Step 1: read run_id from runner metadata or generate one
+        run_id = None
+        if os.path.exists(RUN_META_PATH):
+            with open(RUN_META_PATH) as f:
+                meta = json.load(f)
+                run_id = meta.get("run_id")
+
+        if not run_id:
+            run_id = str(uuid.uuid4())
+
+        # Step 2: parse results.json into classifier feature dicts
+        failures = parse_results(results_file, run_id)
+
+        # Step 3: compute run summary (total/pass/fail) from raw results
+        run_summary = compute_run_summary(results_file)
+
+        # Step 4: enrich failures with healing data from healing_log.json
+        failures = enrich_failures_with_healing(failures, run_id, HEALING_LOG_PATH)
+
+        # Step 5: count healed steps from healing_log.json (not from failures)
+        healed_steps = 0
+        if os.path.exists(HEALING_LOG_PATH):
+            with open(HEALING_LOG_PATH) as f:
+                try:
+                    all_events = json.load(f)
+                    healed_steps = sum(
+                        1 for e in all_events
+                        if e.get("run_id") == run_id and e.get("result") == "pass"
+                    )
+                except (json.JSONDecodeError, Exception):
+                    pass
+
+        run_summary["healed_steps"] = healed_steps
 
         if not failures:
+            run_entry = {
+                "run_id": run_id,
+                "timestamp": datetime.now().isoformat(),
+                "summary": run_summary,
+                "failures": [],
+            }
+            append_run(run_entry)
             return {
                 "status": "success",
                 "message": "No failures found in results.json",
+                "run_id": run_id,
+                "summary": run_summary,
                 "classifications": []
             }
 
-        # Step 2: classify each failure
+        # Step 6: classify each failure
         classifier = FailureClassifier()
         if classifier.model is None:
             return {"status": "error", "message": "Classifier not trained. Call /train-classifier first."}
 
         classifications = []
-        summary = {"flaky": 0, "real_bug": 0, "regression": 0, "environment": 0, "unknown": 0}
+        class_counts = {"flaky": 0, "real_bug": 0, "regression": 0, "environment": 0, "unknown": 0}
+        classified_failures = []
 
         for failure in failures:
-            # FIX: error_type contains the raw error_message string so that
-            # extract_features() in failure_classifier.py can do substring
-            # detection ('timeout' in error_text etc.) correctly.
-            # error_type_display is the human-readable label for the response.
             features = {
-                "error_type":              failure["error_type"],  # raw message
+                "error_type":              failure["error_type"],
                 "step_index":              failure["step_index"],
                 "healed":                  failure["healed"],
                 "retry_count":             failure["retry_count"],
@@ -382,9 +421,9 @@ async def classify_results_endpoint(request: ClassifyResultsRequest = ClassifyRe
 
             result = classifier.classify(features)
             label = result.get("classification", "unknown")
-            summary[label] = summary.get(label, 0) + 1
+            class_counts[label] = class_counts.get(label, 0) + 1
 
-            append_failure({
+            classified_failures.append({
                 "run_id":         run_id,
                 "timestamp":      datetime.now().isoformat(),
                 "feature":        failure["feature"],
@@ -394,7 +433,7 @@ async def classify_results_endpoint(request: ClassifyResultsRequest = ClassifyRe
                 "status":         "failed",
                 "error_type":     failure["error_type_display"],
                 "healed":         failure["healed"],
-                "healing_layer":  "none",
+                "healing_layer":  failure.get("healing_layer", "none"),
                 "retry_count":    failure["retry_count"],
                 "time_taken_ms":  failure["time_taken_ms"],
                 "classification": label,
@@ -402,30 +441,64 @@ async def classify_results_endpoint(request: ClassifyResultsRequest = ClassifyRe
 
             error_msg = failure["error_message"]
             classifications.append({
-                # metadata
                 "feature":        failure["feature"],
                 "scenario":       failure["scenario"],
                 "step":           failure["step"],
                 "keyword":        failure["keyword"],
                 "duration_ms":    round(failure["duration_ms"], 2),
-                "error_type":     failure["error_type_display"],  # human-readable
+                "error_type":     failure["error_type_display"],
                 "error_message":  error_msg[:120] + "..." if len(error_msg) > 120 else error_msg,
-                # classification
                 "classification": label,
                 "confidence":     round(result.get("confidence", 0.0), 3),
                 "scores":         {k: round(v, 3) for k, v in result.get("scores", {}).items()},
+                "healed":         failure["healed"],
+                "healing_layer":  failure.get("healing_layer", "none"),
             })
+
+        # Step 7: persist as a single run entry (not individual failures)
+        run_entry = {
+            "run_id": run_id,
+            "timestamp": datetime.now().isoformat(),
+            "summary": run_summary,
+            "failures": classified_failures,
+        }
+        append_run(run_entry)
 
         return {
             "status": "success",
+            "run_id": run_id,
             "total_failures": len(classifications),
-            "summary": summary,
+            "summary": {**run_summary, "classifications": class_counts},
             "classifications": classifications
         }
 
     except Exception as e:
         return {"status": "error", "message": str(e)}
-    
+
+
+@app.get("/run-history")
+async def get_run_history():
+    """Return all persisted run entries for the Analytics dashboard."""
+    try:
+        history = load_history()
+        # Return only summary-level data for the trend charts
+        runs = []
+        for entry in history:
+            if "summary" in entry:
+                runs.append({
+                    "run_id": entry["run_id"],
+                    "timestamp": entry["timestamp"],
+                    "summary": entry["summary"],
+                    "failure_count": len(entry.get("failures", [])),
+                })
+            else:
+                # Legacy flat records — skip or convert
+                continue
+        return {"status": "success", "runs": runs}
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+
 @app.post("/heal-selector")
 async def heal_selector(request: HealSelectorRequest):
     ##Layer 3 self-healing endpoint.

@@ -1,120 +1,93 @@
+"""
+QA Automation Pipeline — Streamlit Dashboard
+Home page: system status + pipeline overview
+"""
+
 import streamlit as st
-import requests
+from api import check_health
 
 st.set_page_config(
     page_title="QA Automation Pipeline",
+    page_icon="🧪",
     layout="wide"
 )
 
-st.title("QA Automation Pipeline")
-
-st.markdown("""
-This platform automates the QA workflow by generating Gherkin test cases,
-creating Cucumber step definitions, and classifying test failures using
-machine learning.
-""")
+st.title("🧪 QA Automation Pipeline")
+st.caption("Sequretek Internship 2026 · Project 5 · QA Automation using AI/ML")
 
 st.divider()
 
-# ==========================
-# SYSTEM STATUS
-# ==========================
-
+# ─── SYSTEM STATUS ──────────────────────────────────────────────────────────
 st.subheader("System Status")
-
-col1, col2 = st.columns(2)
-
-with col1:
-    try:
-        response = requests.get(
-            "http://localhost:8000/health",
-            timeout=3
-        )
-
-        if response.status_code == 200:
-            st.success("FastAPI Backend Connected")
-        else:
-            st.error("Backend Unreachable")
-
-    except Exception:
-        st.error("Backend Offline")
-
-with col2:
-    try:
-        response = requests.post(
-            "http://localhost:11434/api/generate",
-            json={
-                "model": "neural-chat:latest",
-                "prompt": "hello",
-                "stream": False
-            },
-            timeout=10
-        )
-
-        if response.status_code == 200:
-            st.success("Ollama Connected")
-        else:
-            st.error("Ollama Unreachable")
-
-    except Exception:
-        st.error("Ollama Offline")
-
-st.divider()
-
-# ==========================
-# PROJECT OVERVIEW
-# ==========================
-
-st.subheader("Pipeline Overview")
-
-st.markdown("""
-1. Generate Gherkin test cases from requirements.
-2. Generate Cucumber step definitions.
-3. Execute automated tests.
-4.View Test results.
-5. Classify failures using machine learning.
-6. Analyze model insights and feature importance.
-""")
-
-st.divider()
-
-# ==========================
-# TECH STACK
-# ==========================
-
-st.subheader("Technology Stack")
 
 col1, col2, col3 = st.columns(3)
 
+health = check_health()
+
 with col1:
-    st.metric("LLM", "Neural Chat")
+    if health.get("status") == "ok":
+        st.success("✅ FastAPI Backend — Online")
+    else:
+        st.error(f"❌ FastAPI Backend — {health.get('message', 'Offline')}")
 
 with col2:
-    st.metric("Backend", "FastAPI")
+    model = health.get("ollama_model", "unknown")
+    st.info(f"🤖 Ollama Model: **{model}**")
 
 with col3:
-    st.metric("Classifier", "Random Forest")
+    if health.get("model_trained"):
+        st.success("✅ Classifier — Trained")
+    else:
+        st.warning("⚠️ Classifier — Not Trained")
 
 st.divider()
 
-# ==========================
-# NAVIGATION
-# ==========================
-
-st.subheader("Available Modules")
+# ─── PIPELINE OVERVIEW ──────────────────────────────────────────────────────
+st.subheader("Pipeline Overview")
 
 st.markdown("""
-- **Gherkin Generator**  
-  Generate feature files from natural language requirements.
-
-- **Step Generator**  
-  Generate Cucumber step definitions from Gherkin scenarios.
-
-- **Failure Classifier**  
-  Predict the root cause of failed test executions.
-
-- **Analytics**  
-  Visualize feature importance and model insights.
+This dashboard provides visibility into an AI-powered QA pipeline that generates,
+executes, and analyzes automated UI tests.
 """)
 
-st.info("Use the sidebar to access each module.")
+stage_col1, stage_col2, stage_col3, stage_col4, stage_col5 = st.columns(5)
+
+stages = [
+    ("📝", "Generate", "LLM converts feature description into Gherkin"),
+    ("🌐", "Universal Steps", "LLM extracts field data, builds step executor"),
+    ("▶️", "Execute", "Cucumber + Playwright run tests against the app"),
+    ("🔍", "Classify", "RandomForest labels each failure"),
+    ("📊", "Report", "Trends, healing stats, executive summary"),
+]
+
+for col, (icon, title, desc) in zip(
+    [stage_col1, stage_col2, stage_col3, stage_col4, stage_col5], stages
+):
+    with col:
+        st.markdown(f"### {icon}")
+        st.markdown(f"**{title}**")
+        st.caption(desc)
+
+st.divider()
+
+# ─── TECH STACK ─────────────────────────────────────────────────────────────
+st.subheader("Tech Stack")
+
+tech_col1, tech_col2 = st.columns(2)
+
+with tech_col1:
+    st.markdown("""
+    - **LLM**: Ollama (qwen2.5-coder)
+    - **Backend**: FastAPI + Uvicorn
+    - **Test Runner**: Cucumber.js + Playwright
+    """)
+
+with tech_col2:
+    st.markdown("""
+    - **ML**: scikit-learn RandomForestClassifier
+    - **Frontend**: Streamlit
+    - **SUT**: TechMart (Express.js demo app)
+    """)
+
+st.divider()
+st.caption("Use the sidebar to navigate to Gherkin Generator, Test Results, Failure Classifier, and Analytics pages.")
