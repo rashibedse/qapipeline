@@ -17,7 +17,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '22'
 
       - name: Install TechMart server dependencies
         working-directory: dummysite
@@ -35,13 +35,11 @@ jobs:
 
       - name: Install Playwright browsers
         working-directory: qapipelinev0.1/cucumber-runner
-        run: |
-          npm install -D @playwright/test
-          npx playwright install chromium --with-deps
+        run: npm exec -- playwright install chromium --with-deps
 
       - name: Run Cucumber tests
         working-directory: qapipelinev0.1/cucumber-runner
-        run: npx cucumber-js
+        run: npm exec -- cucumber-js
         env:
           BASE_URL: http://localhost:3000
           HEADLESS: 'true'
@@ -52,5 +50,3 @@ jobs:
         with:
           name: healing-log
           path: qapipelinev0.1/cucumber-runner/step-definitions/healing_log.json
-
-    
