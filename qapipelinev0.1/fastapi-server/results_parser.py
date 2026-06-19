@@ -41,6 +41,21 @@ def parse_results(results_json_path: str, run_id: str | None = None) -> list[dic
     with open(results_json_path) as f:
         results = json.load(f)
 
+    # Count total and failed visible steps for a real failure_rate
+    total_steps = 0
+    failed_steps = 0
+    for feature in results:
+        for scenario in feature.get("elements", []):
+            for step in scenario.get("steps", []):
+                if step.get("hidden"):
+                    continue
+                total_steps += 1
+                status = step.get("result", {}).get("status", "")
+                if status == "failed":
+                    failed_steps += 1
+
+    failure_rate = failed_steps / total_steps if total_steps > 0 else 0.0
+
     failures = []
 
     for feature in results:
@@ -76,7 +91,7 @@ def parse_results(results_json_path: str, run_id: str | None = None) -> list[dic
                     "retry_count":             0,
                     "time_taken_ms":           duration_ns / 1_000_000,
                     "same_step_failed_before": has_failed_before(feature_name, scenario_name, step_name, run_id),
-                    "failure_rate":            0.0,
+                    "failure_rate":            failure_rate,
 
                     # metadata — for display in /classify-results response
                     "feature":            feature_name,
