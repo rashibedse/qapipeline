@@ -20,7 +20,7 @@ app = FastAPI()
 BASE_DIR = Path(__file__).resolve().parents[2]
 OUTPUT_DIR = os.getenv("OUTPUT_DIR", str(BASE_DIR / "dummysite/tests/generated"))
 STEPS_DIR = os.getenv("STEPS_DIR", str(BASE_DIR / "qapipelinev0.1/cucumber-runner/step-definitions"))
-BASE_URL = os.getenv("BASE_URL", "http://localhost:3000/login.html")
+BASE_URL = os.getenv("BASE_URL", "http://localhost:3000")
 
 # FIX: model name is now env-configurable — switch to qwen (or any pulled model)
 # without touching code. Default is qwen2.5-coder which handles code well.
