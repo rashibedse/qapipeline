@@ -1,0 +1,52 @@
+name: QA Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install TechMart server dependencies
+        working-directory: dummysite
+        run: npm install
+
+      - name: Start TechMart server
+        working-directory: dummysite
+        run: |
+          npm start &
+          sleep 3
+
+      - name: Install Cucumber runner dependencies
+        working-directory: qapipelinev0.1/cucumber-runner
+        run: npm install
+
+      - name: Install Playwright browsers
+        working-directory: qapipelinev0.1/cucumber-runner
+        run: npx playwright install chromium --with-deps
+
+      - name: Run Cucumber tests
+        working-directory: qapipelinev0.1/cucumber-runner
+        run: npx cucumber-js
+        env:
+          BASE_URL: http://localhost:3000
+          HEADLESS: 'true'
+
+      - name: Upload healing log on failure
+        if: failure()
+        uses: actions/upload-artifact@v3
+        with:
+          name: healing-log
+          path: qapipelinev0.1/cucumber-runner/step-definitions/healing_log.json
