@@ -4,5 +4,7 @@
   "/checkout.html::email": "input[type=\"text\"]",
   "/checkout.html::cardName": "[name=\"cardName\"]",
   "/checkout.html::cardNumber": "[name=\"cardNumber\"]",
-  "/checkout.html::expiry": "[name=\"expiry\"]"
+  "/checkout.html::expiry": "[name=\"expiry\"]",
+  "assertion::/login.html::email": "#errorMessage",
+  "assertion::/login.html::password": "#errorMessage"
 }
