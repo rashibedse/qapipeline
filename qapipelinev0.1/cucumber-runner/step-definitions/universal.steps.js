@@ -484,30 +484,93 @@ async function applyHealedSelector(page, selectorStr, value) {
 }
 
 async function assertErrorVisible(page, field) {
-  const errorLocators = [
-    page.locator('#errorMessage'),
-    page.locator('.error-message'),
-    page.locator('[class*="error"]'),
-    page.getByText(/invalid|error|incorrect|required|passwords/i),
-  ];
+  // ── Layer 4: Assertion cache ─────────────────────────────────────────────
+  const cacheKey = `assertion::${new URL(page.url()).pathname}::${field}`;
+  const cache = loadSelectorCache();
 
-  for (const locator of errorLocators) {
+  if (cache[cacheKey]) {
     try {
-      const el = locator.first();
+      const el = page.locator(cache[cacheKey]).first();
       await el.waitFor({ state: 'visible', timeout: 3000 });
-
       const text = (await el.textContent())?.trim() || '';
-      console.log(`[Assertion] Error visible for '${field}': "${text}"`);
-
-      if (field !== 'email and password' && text && !text.toLowerCase().includes(field.toLowerCase())) {
-        console.warn(`[Assertion] Note: message doesn't mention '${field}' — likely a generic message: "${text}"`);
-      }
-
-      logHealingEvent({ type: 'assertion', step: `error message for ${field}`, result: 'pass', details: text });
+      console.log(`[Assert Layer 4] ✓ '${field}' using cached: ${cache[cacheKey]} → "${text}"`);
+      logHealingEvent({ type: 'assertion', step: `error message for ${field}`, layer: 4, selector: cache[cacheKey], result: 'pass', details: text });
       return;
-    } catch { /* try next locator */ }
+    } catch {
+      console.log(`[Assert Layer 4] ✗ cached assertion selector stale — falling back`);
+      logHealingEvent({ type: 'assertion', step: `error message for ${field}`, layer: 4, selector: cache[cacheKey], result: 'stale' });
+      delete cache[cacheKey];
+      saveSelectorCache(cache);
+    }
   }
 
-  logHealingEvent({ type: 'assertion', step: `error message for ${field}`, result: 'fail' });
+  // ── Layer 1: Semantic/ID-based locators ──────────────────────────────────
+  const layer1Locators = [
+    { sel: '#errorMessage',         loc: page.locator('#errorMessage') },
+    { sel: '.error-message',        loc: page.locator('.error-message') },
+    { sel: '[class*="error"]',      loc: page.locator('[class*="error"]') },
+    { sel: '[role="alert"]',        loc: page.locator('[role="alert"]') },
+    { sel: '[aria-live="polite"]',  loc: page.locator('[aria-live="polite"]') },
+  ];
+
+  for (const { sel, loc } of layer1Locators) {
+    try {
+      await loc.first().waitFor({ state: 'visible', timeout: 3000 });
+      const text = (await loc.first().textContent())?.trim() || '';
+      if (!text) continue; // visible but empty — not a real error message
+      console.log(`[Assert Layer 1] ✓ error for '${field}': "${text}" via ${sel}`);
+      if (field !== 'email and password' && text && !text.toLowerCase().includes(field.toLowerCase())) {
+        console.warn(`[Assert] Note: message doesn't mention '${field}' — generic: "${text}"`);
+      }
+      logHealingEvent({ type: 'assertion', step: `error message for ${field}`, layer: 1, selector: sel, result: 'pass', details: text });
+      cache[cacheKey] = sel;
+      saveSelectorCache(cache);
+      return;
+    } catch { /* try next */ }
+  }
+
+  // ── Layer 2: Text-content heuristics ─────────────────────────────────────
+  const layer2Locators = [
+    { sel: 'error-text',   loc: page.getByText(/invalid|error|incorrect|required|failed|wrong/i) },
+    { sel: 'error-class',  loc: page.locator('[class*="alert"], [class*="warning"], [class*="danger"]') },
+    { sel: 'form-error',   loc: page.locator('form .error, form [class*="error"]') },
+    { sel: 'p-error',      loc: page.locator('p[class*="error"], span[class*="error"]') },
+  ];
+
+  for (const { sel, loc } of layer2Locators) {
+    try {
+      await loc.first().waitFor({ state: 'visible', timeout: 2000 });
+      const text = (await loc.first().textContent())?.trim() || '';
+      if (!text) continue;
+      console.log(`[Assert Layer 2] ✓ error for '${field}': "${text}" via ${sel}`);
+      logHealingEvent({ type: 'assertion', step: `error message for ${field}`, layer: 2, selector: sel, result: 'pass', details: text });
+      cache[cacheKey] = sel;
+      saveSelectorCache(cache);
+      return;
+    } catch { /* try next */ }
+  }
+
+  // ── Layer 3: AI healing ──────────────────────────────────────────────────
+  console.log(`[Assert Layer 3] Layers 1 & 2 failed for '${field}' error — calling /heal-selector`);
+  try {
+    const dom = await page.locator('form').first().evaluate(el => el.outerHTML).catch(() => page.content());
+    const healedSelector = await callHealSelector(`error message for ${field}`, dom, `asserting error for ${field}`);
+    console.log(`[Assert Layer 3] LLM returned: ${healedSelector}`);
+
+    const cleaned = healedSelector.replace(/```[\w]*\n?/g, '').replace(/```/g, '').trim();
+    const el = page.locator(cleaned).first();
+    await el.waitFor({ state: 'visible', timeout: 5000 });
+    const text = (await el.textContent())?.trim() || '';
+    console.log(`[Assert Layer 3] ✓ healed assertion for '${field}': "${text}"`);
+    logHealingEvent({ type: 'assertion', step: `error message for ${field}`, layer: 3, selector: cleaned, result: 'pass', details: text });
+    cache[cacheKey] = cleaned;
+    saveSelectorCache(cache);
+    return;
+  } catch (healError) {
+    console.error(`[Assert Layer 3] ✗ failed: ${healError.message}`);
+    logHealingEvent({ type: 'assertion', step: `error message for ${field}`, layer: 3, result: 'fail', details: healError.message });
+  }
+
+  logHealingEvent({ type: 'assertion', step: `error message for ${field}`, layer: 'none', result: 'fail' });
   throw new Error(`Expected an error message for "${field}" but none was visible`);
 }

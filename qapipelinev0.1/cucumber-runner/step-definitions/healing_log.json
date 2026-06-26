@@ -1,7 +1,7 @@
 [
   {
-    "timestamp": "2026-06-26T07:19:49.691Z",
-    "run_id": "c58f84cb-813b-4845-a65b-228c76124154",
+    "timestamp": "2026-06-26T07:27:57.915Z",
+    "run_id": "5a6129e0-42ba-4b32-bce6-ced8bc1445f0",
     "type": "fill",
     "field": "firstName",
     "layer": 2,
@@ -10,8 +10,8 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:19:54.224Z",
-    "run_id": "c58f84cb-813b-4845-a65b-228c76124154",
+    "timestamp": "2026-06-26T07:28:02.455Z",
+    "run_id": "5a6129e0-42ba-4b32-bce6-ced8bc1445f0",
     "type": "fill",
     "field": "lastName",
     "layer": 2,
@@ -20,32 +20,32 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:19:54.237Z",
-    "run_id": "c58f84cb-813b-4845-a65b-228c76124154",
+    "timestamp": "2026-06-26T07:28:02.469Z",
+    "run_id": "5a6129e0-42ba-4b32-bce6-ced8bc1445f0",
     "type": "fill",
     "field": "address",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:19:54.253Z",
-    "run_id": "c58f84cb-813b-4845-a65b-228c76124154",
+    "timestamp": "2026-06-26T07:28:02.482Z",
+    "run_id": "5a6129e0-42ba-4b32-bce6-ced8bc1445f0",
     "type": "fill",
     "field": "city",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:19:54.279Z",
-    "run_id": "c58f84cb-813b-4845-a65b-228c76124154",
+    "timestamp": "2026-06-26T07:28:02.503Z",
+    "run_id": "5a6129e0-42ba-4b32-bce6-ced8bc1445f0",
     "type": "fill",
     "field": "zip",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:03.345Z",
-    "run_id": "c58f84cb-813b-4845-a65b-228c76124154",
+    "timestamp": "2026-06-26T07:28:11.555Z",
+    "run_id": "5a6129e0-42ba-4b32-bce6-ced8bc1445f0",
     "type": "fill",
     "field": "email",
     "layer": 2,
@@ -54,16 +54,16 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:03.361Z",
-    "run_id": "c58f84cb-813b-4845-a65b-228c76124154",
+    "timestamp": "2026-06-26T07:28:11.569Z",
+    "run_id": "5a6129e0-42ba-4b32-bce6-ced8bc1445f0",
     "type": "fill",
     "field": "phone",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:07.893Z",
-    "run_id": "c58f84cb-813b-4845-a65b-228c76124154",
+    "timestamp": "2026-06-26T07:28:16.108Z",
+    "run_id": "5a6129e0-42ba-4b32-bce6-ced8bc1445f0",
     "type": "fill",
     "field": "cardName",
     "layer": 2,
@@ -72,8 +72,8 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:12.453Z",
-    "run_id": "c58f84cb-813b-4845-a65b-228c76124154",
+    "timestamp": "2026-06-26T07:28:20.656Z",
+    "run_id": "5a6129e0-42ba-4b32-bce6-ced8bc1445f0",
     "type": "fill",
     "field": "cardNumber",
     "layer": 2,
@@ -82,8 +82,8 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:16.989Z",
-    "run_id": "c58f84cb-813b-4845-a65b-228c76124154",
+    "timestamp": "2026-06-26T07:28:25.188Z",
+    "run_id": "5a6129e0-42ba-4b32-bce6-ced8bc1445f0",
     "type": "fill",
     "field": "expiry",
     "layer": 2,
@@ -92,16 +92,16 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:16.999Z",
-    "run_id": "c58f84cb-813b-4845-a65b-228c76124154",
+    "timestamp": "2026-06-26T07:28:25.202Z",
+    "run_id": "5a6129e0-42ba-4b32-bce6-ced8bc1445f0",
     "type": "fill",
     "field": "cvv",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:17.939Z",
-    "run_id": "552d6623-1bbd-4141-af9f-cdec6a4edc26",
+    "timestamp": "2026-06-26T07:28:26.457Z",
+    "run_id": "ee47fb9a-5a60-4a5f-a9d3-8097cfcc9e44",
     "type": "fill",
     "field": "firstName",
     "layer": 4,
@@ -109,8 +109,8 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:17.950Z",
-    "run_id": "552d6623-1bbd-4141-af9f-cdec6a4edc26",
+    "timestamp": "2026-06-26T07:28:26.478Z",
+    "run_id": "ee47fb9a-5a60-4a5f-a9d3-8097cfcc9e44",
     "type": "fill",
     "field": "lastName",
     "layer": 4,
@@ -118,24 +118,24 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:17.964Z",
-    "run_id": "552d6623-1bbd-4141-af9f-cdec6a4edc26",
+    "timestamp": "2026-06-26T07:28:26.508Z",
+    "run_id": "ee47fb9a-5a60-4a5f-a9d3-8097cfcc9e44",
     "type": "fill",
     "field": "address",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:17.981Z",
-    "run_id": "552d6623-1bbd-4141-af9f-cdec6a4edc26",
+    "timestamp": "2026-06-26T07:28:26.530Z",
+    "run_id": "ee47fb9a-5a60-4a5f-a9d3-8097cfcc9e44",
     "type": "fill",
     "field": "city",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.002Z",
-    "run_id": "552d6623-1bbd-4141-af9f-cdec6a4edc26",
+    "timestamp": "2026-06-26T07:28:26.573Z",
+    "run_id": "ee47fb9a-5a60-4a5f-a9d3-8097cfcc9e44",
     "type": "fill",
     "field": "email",
     "layer": 4,
@@ -143,16 +143,16 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.018Z",
-    "run_id": "552d6623-1bbd-4141-af9f-cdec6a4edc26",
+    "timestamp": "2026-06-26T07:28:26.607Z",
+    "run_id": "ee47fb9a-5a60-4a5f-a9d3-8097cfcc9e44",
     "type": "fill",
     "field": "phone",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.036Z",
-    "run_id": "552d6623-1bbd-4141-af9f-cdec6a4edc26",
+    "timestamp": "2026-06-26T07:28:26.640Z",
+    "run_id": "ee47fb9a-5a60-4a5f-a9d3-8097cfcc9e44",
     "type": "fill",
     "field": "cardName",
     "layer": 4,
@@ -160,8 +160,8 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.056Z",
-    "run_id": "552d6623-1bbd-4141-af9f-cdec6a4edc26",
+    "timestamp": "2026-06-26T07:28:26.674Z",
+    "run_id": "ee47fb9a-5a60-4a5f-a9d3-8097cfcc9e44",
     "type": "fill",
     "field": "cardNumber",
     "layer": 4,
@@ -169,8 +169,8 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.070Z",
-    "run_id": "552d6623-1bbd-4141-af9f-cdec6a4edc26",
+    "timestamp": "2026-06-26T07:28:26.696Z",
+    "run_id": "ee47fb9a-5a60-4a5f-a9d3-8097cfcc9e44",
     "type": "fill",
     "field": "expiry",
     "layer": 4,
@@ -178,16 +178,16 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.086Z",
-    "run_id": "552d6623-1bbd-4141-af9f-cdec6a4edc26",
+    "timestamp": "2026-06-26T07:28:26.728Z",
+    "run_id": "ee47fb9a-5a60-4a5f-a9d3-8097cfcc9e44",
     "type": "fill",
     "field": "cvv",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.869Z",
-    "run_id": "53be2765-18cb-4055-8314-924bb6280d90",
+    "timestamp": "2026-06-26T07:28:28.121Z",
+    "run_id": "064bcae6-28c2-4217-ba66-4b70be17aeab",
     "type": "fill",
     "field": "firstName",
     "layer": 4,
@@ -195,8 +195,8 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.881Z",
-    "run_id": "53be2765-18cb-4055-8314-924bb6280d90",
+    "timestamp": "2026-06-26T07:28:28.139Z",
+    "run_id": "064bcae6-28c2-4217-ba66-4b70be17aeab",
     "type": "fill",
     "field": "lastName",
     "layer": 4,
@@ -204,40 +204,40 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.900Z",
-    "run_id": "53be2765-18cb-4055-8314-924bb6280d90",
+    "timestamp": "2026-06-26T07:28:28.163Z",
+    "run_id": "064bcae6-28c2-4217-ba66-4b70be17aeab",
     "type": "fill",
     "field": "address",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.912Z",
-    "run_id": "53be2765-18cb-4055-8314-924bb6280d90",
+    "timestamp": "2026-06-26T07:28:28.190Z",
+    "run_id": "064bcae6-28c2-4217-ba66-4b70be17aeab",
     "type": "fill",
     "field": "city",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.937Z",
-    "run_id": "53be2765-18cb-4055-8314-924bb6280d90",
+    "timestamp": "2026-06-26T07:28:28.229Z",
+    "run_id": "064bcae6-28c2-4217-ba66-4b70be17aeab",
     "type": "fill",
     "field": "zip",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.949Z",
-    "run_id": "53be2765-18cb-4055-8314-924bb6280d90",
+    "timestamp": "2026-06-26T07:28:28.261Z",
+    "run_id": "064bcae6-28c2-4217-ba66-4b70be17aeab",
     "type": "fill",
     "field": "phone",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:18.970Z",
-    "run_id": "53be2765-18cb-4055-8314-924bb6280d90",
+    "timestamp": "2026-06-26T07:28:28.290Z",
+    "run_id": "064bcae6-28c2-4217-ba66-4b70be17aeab",
     "type": "fill",
     "field": "cardName",
     "layer": 4,
@@ -245,8 +245,8 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:19.000Z",
-    "run_id": "53be2765-18cb-4055-8314-924bb6280d90",
+    "timestamp": "2026-06-26T07:28:28.313Z",
+    "run_id": "064bcae6-28c2-4217-ba66-4b70be17aeab",
     "type": "fill",
     "field": "cardNumber",
     "layer": 4,
@@ -254,8 +254,8 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:19.015Z",
-    "run_id": "53be2765-18cb-4055-8314-924bb6280d90",
+    "timestamp": "2026-06-26T07:28:28.341Z",
+    "run_id": "064bcae6-28c2-4217-ba66-4b70be17aeab",
     "type": "fill",
     "field": "expiry",
     "layer": 4,
@@ -263,16 +263,16 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:19.026Z",
-    "run_id": "53be2765-18cb-4055-8314-924bb6280d90",
+    "timestamp": "2026-06-26T07:28:28.363Z",
+    "run_id": "064bcae6-28c2-4217-ba66-4b70be17aeab",
     "type": "fill",
     "field": "cvv",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:19.815Z",
-    "run_id": "c4a02548-f062-4a3d-bda5-0864977d2d40",
+    "timestamp": "2026-06-26T07:28:29.643Z",
+    "run_id": "113cafb5-5d20-4070-88ea-6fa1444afb4e",
     "type": "fill",
     "field": "firstName",
     "layer": 4,
@@ -280,8 +280,8 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:19.825Z",
-    "run_id": "c4a02548-f062-4a3d-bda5-0864977d2d40",
+    "timestamp": "2026-06-26T07:28:29.659Z",
+    "run_id": "113cafb5-5d20-4070-88ea-6fa1444afb4e",
     "type": "fill",
     "field": "lastName",
     "layer": 4,
@@ -289,32 +289,32 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:19.843Z",
-    "run_id": "c4a02548-f062-4a3d-bda5-0864977d2d40",
+    "timestamp": "2026-06-26T07:28:29.683Z",
+    "run_id": "113cafb5-5d20-4070-88ea-6fa1444afb4e",
     "type": "fill",
     "field": "address",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:19.856Z",
-    "run_id": "c4a02548-f062-4a3d-bda5-0864977d2d40",
+    "timestamp": "2026-06-26T07:28:29.702Z",
+    "run_id": "113cafb5-5d20-4070-88ea-6fa1444afb4e",
     "type": "fill",
     "field": "city",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:19.877Z",
-    "run_id": "c4a02548-f062-4a3d-bda5-0864977d2d40",
+    "timestamp": "2026-06-26T07:28:29.752Z",
+    "run_id": "113cafb5-5d20-4070-88ea-6fa1444afb4e",
     "type": "fill",
     "field": "zip",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:19.891Z",
-    "run_id": "c4a02548-f062-4a3d-bda5-0864977d2d40",
+    "timestamp": "2026-06-26T07:28:29.778Z",
+    "run_id": "113cafb5-5d20-4070-88ea-6fa1444afb4e",
     "type": "fill",
     "field": "email",
     "layer": 4,
@@ -322,74 +322,864 @@
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:19.919Z",
-    "run_id": "c4a02548-f062-4a3d-bda5-0864977d2d40",
+    "timestamp": "2026-06-26T07:28:29.816Z",
+    "run_id": "113cafb5-5d20-4070-88ea-6fa1444afb4e",
     "type": "fill",
     "field": "phone",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:20.873Z",
-    "run_id": "f82e302c-1d15-4f0c-8a54-ee818e2ee094",
+    "timestamp": "2026-06-26T07:28:31.697Z",
+    "run_id": "d1ff2f94-90ce-4aab-a96b-3bf9a1fdefb7",
     "type": "fill",
     "field": "email",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:20.892Z",
-    "run_id": "f82e302c-1d15-4f0c-8a54-ee818e2ee094",
+    "timestamp": "2026-06-26T07:28:31.714Z",
+    "run_id": "d1ff2f94-90ce-4aab-a96b-3bf9a1fdefb7",
     "type": "fill",
     "field": "password",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:22.912Z",
-    "run_id": "5e4441e4-e07e-42b2-82a4-16d2467b89d6",
+    "timestamp": "2026-06-26T07:28:33.865Z",
+    "run_id": "7e913bfa-ad23-4a8d-b74d-3fddb724870a",
     "type": "fill",
     "field": "email",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:22.928Z",
-    "run_id": "5e4441e4-e07e-42b2-82a4-16d2467b89d6",
+    "timestamp": "2026-06-26T07:28:33.879Z",
+    "run_id": "7e913bfa-ad23-4a8d-b74d-3fddb724870a",
     "type": "fill",
     "field": "password",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:23.013Z",
-    "run_id": "5e4441e4-e07e-42b2-82a4-16d2467b89d6",
+    "timestamp": "2026-06-26T07:28:33.945Z",
+    "run_id": "7e913bfa-ad23-4a8d-b74d-3fddb724870a",
     "type": "assertion",
     "step": "error message for email",
     "result": "pass",
     "details": "Invalid credentials"
   },
   {
-    "timestamp": "2026-06-26T07:20:23.488Z",
-    "run_id": "22c6d57b-09e9-4505-a12c-fe45aaee6f16",
+    "timestamp": "2026-06-26T07:28:35.144Z",
+    "run_id": "a9371e72-4dc8-4ad9-89ea-5f1459fbf3e3",
     "type": "fill",
     "field": "email",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:23.501Z",
-    "run_id": "22c6d57b-09e9-4505-a12c-fe45aaee6f16",
+    "timestamp": "2026-06-26T07:28:35.191Z",
+    "run_id": "a9371e72-4dc8-4ad9-89ea-5f1459fbf3e3",
     "type": "fill",
     "field": "password",
     "layer": 1,
     "result": "pass"
   },
   {
-    "timestamp": "2026-06-26T07:20:23.580Z",
-    "run_id": "22c6d57b-09e9-4505-a12c-fe45aaee6f16",
+    "timestamp": "2026-06-26T07:28:35.316Z",
+    "run_id": "a9371e72-4dc8-4ad9-89ea-5f1459fbf3e3",
     "type": "assertion",
     "step": "error message for password",
+    "result": "pass",
+    "details": "Invalid credentials"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:25.501Z",
+    "run_id": "afea39de-aa7a-486a-acb9-32cb4733df71",
+    "type": "fill",
+    "field": "firstName",
+    "layer": 4,
+    "selector": "[name=\"firstName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:25.528Z",
+    "run_id": "afea39de-aa7a-486a-acb9-32cb4733df71",
+    "type": "fill",
+    "field": "lastName",
+    "layer": 4,
+    "selector": "[name=\"lastName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:25.541Z",
+    "run_id": "afea39de-aa7a-486a-acb9-32cb4733df71",
+    "type": "fill",
+    "field": "address",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:25.557Z",
+    "run_id": "afea39de-aa7a-486a-acb9-32cb4733df71",
+    "type": "fill",
+    "field": "city",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:25.585Z",
+    "run_id": "afea39de-aa7a-486a-acb9-32cb4733df71",
+    "type": "fill",
+    "field": "zip",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:25.611Z",
+    "run_id": "afea39de-aa7a-486a-acb9-32cb4733df71",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "input[type=\"text\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:25.632Z",
+    "run_id": "afea39de-aa7a-486a-acb9-32cb4733df71",
+    "type": "fill",
+    "field": "phone",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:25.649Z",
+    "run_id": "afea39de-aa7a-486a-acb9-32cb4733df71",
+    "type": "fill",
+    "field": "cardName",
+    "layer": 4,
+    "selector": "[name=\"cardName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:25.665Z",
+    "run_id": "afea39de-aa7a-486a-acb9-32cb4733df71",
+    "type": "fill",
+    "field": "cardNumber",
+    "layer": 4,
+    "selector": "[name=\"cardNumber\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:25.682Z",
+    "run_id": "afea39de-aa7a-486a-acb9-32cb4733df71",
+    "type": "fill",
+    "field": "expiry",
+    "layer": 4,
+    "selector": "[name=\"expiry\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:25.699Z",
+    "run_id": "afea39de-aa7a-486a-acb9-32cb4733df71",
+    "type": "fill",
+    "field": "cvv",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:26.533Z",
+    "run_id": "b156e5ca-5bc7-4e76-9220-7dc2b53bc8b9",
+    "type": "fill",
+    "field": "firstName",
+    "layer": 4,
+    "selector": "[name=\"firstName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:26.546Z",
+    "run_id": "b156e5ca-5bc7-4e76-9220-7dc2b53bc8b9",
+    "type": "fill",
+    "field": "lastName",
+    "layer": 4,
+    "selector": "[name=\"lastName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:26.566Z",
+    "run_id": "b156e5ca-5bc7-4e76-9220-7dc2b53bc8b9",
+    "type": "fill",
+    "field": "address",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:26.582Z",
+    "run_id": "b156e5ca-5bc7-4e76-9220-7dc2b53bc8b9",
+    "type": "fill",
+    "field": "city",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:26.597Z",
+    "run_id": "b156e5ca-5bc7-4e76-9220-7dc2b53bc8b9",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "input[type=\"text\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:26.611Z",
+    "run_id": "b156e5ca-5bc7-4e76-9220-7dc2b53bc8b9",
+    "type": "fill",
+    "field": "phone",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:26.787Z",
+    "run_id": "b156e5ca-5bc7-4e76-9220-7dc2b53bc8b9",
+    "type": "fill",
+    "field": "cardName",
+    "layer": 4,
+    "selector": "[name=\"cardName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:26.802Z",
+    "run_id": "b156e5ca-5bc7-4e76-9220-7dc2b53bc8b9",
+    "type": "fill",
+    "field": "cardNumber",
+    "layer": 4,
+    "selector": "[name=\"cardNumber\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:26.824Z",
+    "run_id": "b156e5ca-5bc7-4e76-9220-7dc2b53bc8b9",
+    "type": "fill",
+    "field": "expiry",
+    "layer": 4,
+    "selector": "[name=\"expiry\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:26.857Z",
+    "run_id": "b156e5ca-5bc7-4e76-9220-7dc2b53bc8b9",
+    "type": "fill",
+    "field": "cvv",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:27.751Z",
+    "run_id": "dc9bfb08-fcb4-4690-a451-ccd20a9937fe",
+    "type": "fill",
+    "field": "firstName",
+    "layer": 4,
+    "selector": "[name=\"firstName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:27.765Z",
+    "run_id": "dc9bfb08-fcb4-4690-a451-ccd20a9937fe",
+    "type": "fill",
+    "field": "lastName",
+    "layer": 4,
+    "selector": "[name=\"lastName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:27.784Z",
+    "run_id": "dc9bfb08-fcb4-4690-a451-ccd20a9937fe",
+    "type": "fill",
+    "field": "address",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:27.800Z",
+    "run_id": "dc9bfb08-fcb4-4690-a451-ccd20a9937fe",
+    "type": "fill",
+    "field": "city",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:27.830Z",
+    "run_id": "dc9bfb08-fcb4-4690-a451-ccd20a9937fe",
+    "type": "fill",
+    "field": "zip",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:27.848Z",
+    "run_id": "dc9bfb08-fcb4-4690-a451-ccd20a9937fe",
+    "type": "fill",
+    "field": "phone",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:27.875Z",
+    "run_id": "dc9bfb08-fcb4-4690-a451-ccd20a9937fe",
+    "type": "fill",
+    "field": "cardName",
+    "layer": 4,
+    "selector": "[name=\"cardName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:27.890Z",
+    "run_id": "dc9bfb08-fcb4-4690-a451-ccd20a9937fe",
+    "type": "fill",
+    "field": "cardNumber",
+    "layer": 4,
+    "selector": "[name=\"cardNumber\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:27.911Z",
+    "run_id": "dc9bfb08-fcb4-4690-a451-ccd20a9937fe",
+    "type": "fill",
+    "field": "expiry",
+    "layer": 4,
+    "selector": "[name=\"expiry\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:27.925Z",
+    "run_id": "dc9bfb08-fcb4-4690-a451-ccd20a9937fe",
+    "type": "fill",
+    "field": "cvv",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:28.848Z",
+    "run_id": "877bde87-1ba0-4338-96bd-71063e6d90a2",
+    "type": "fill",
+    "field": "firstName",
+    "layer": 4,
+    "selector": "[name=\"firstName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:28.861Z",
+    "run_id": "877bde87-1ba0-4338-96bd-71063e6d90a2",
+    "type": "fill",
+    "field": "lastName",
+    "layer": 4,
+    "selector": "[name=\"lastName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:28.880Z",
+    "run_id": "877bde87-1ba0-4338-96bd-71063e6d90a2",
+    "type": "fill",
+    "field": "address",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:28.894Z",
+    "run_id": "877bde87-1ba0-4338-96bd-71063e6d90a2",
+    "type": "fill",
+    "field": "city",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:28.918Z",
+    "run_id": "877bde87-1ba0-4338-96bd-71063e6d90a2",
+    "type": "fill",
+    "field": "zip",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:28.946Z",
+    "run_id": "877bde87-1ba0-4338-96bd-71063e6d90a2",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "input[type=\"text\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:28.970Z",
+    "run_id": "877bde87-1ba0-4338-96bd-71063e6d90a2",
+    "type": "fill",
+    "field": "phone",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:30.284Z",
+    "run_id": "d17bb225-a071-4466-8739-017f09d30744",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:30.300Z",
+    "run_id": "d17bb225-a071-4466-8739-017f09d30744",
+    "type": "fill",
+    "field": "password",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:32.444Z",
+    "run_id": "4ceec956-c5b8-4a90-878f-7ad926a77100",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:32.457Z",
+    "run_id": "4ceec956-c5b8-4a90-878f-7ad926a77100",
+    "type": "fill",
+    "field": "password",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:32.538Z",
+    "run_id": "4ceec956-c5b8-4a90-878f-7ad926a77100",
+    "type": "assertion",
+    "step": "error message for email",
+    "layer": 1,
+    "selector": "#errorMessage",
+    "result": "pass",
+    "details": "Invalid credentials"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:33.084Z",
+    "run_id": "b9e86c6b-e0a9-4378-a084-71c9d566a421",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:33.100Z",
+    "run_id": "b9e86c6b-e0a9-4378-a084-71c9d566a421",
+    "type": "fill",
+    "field": "password",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:37:33.198Z",
+    "run_id": "b9e86c6b-e0a9-4378-a084-71c9d566a421",
+    "type": "assertion",
+    "step": "error message for password",
+    "layer": 1,
+    "selector": "#errorMessage",
+    "result": "pass",
+    "details": "Invalid credentials"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:31.236Z",
+    "run_id": "b3468d58-e809-4df3-89a6-958192026fc1",
+    "type": "fill",
+    "field": "firstName",
+    "layer": 2,
+    "selector": "[name=\"firstName\"]",
+    "matchedElement": "<input type=\"text\" id=\"firstName\" name=\"firstName\" required=\"\">",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:35.779Z",
+    "run_id": "b3468d58-e809-4df3-89a6-958192026fc1",
+    "type": "fill",
+    "field": "lastName",
+    "layer": 2,
+    "selector": "[name=\"lastName\"]",
+    "matchedElement": "<input type=\"text\" id=\"lastName\" name=\"lastName\" required=\"\">",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:35.792Z",
+    "run_id": "b3468d58-e809-4df3-89a6-958192026fc1",
+    "type": "fill",
+    "field": "address",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:35.804Z",
+    "run_id": "b3468d58-e809-4df3-89a6-958192026fc1",
+    "type": "fill",
+    "field": "city",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:35.839Z",
+    "run_id": "b3468d58-e809-4df3-89a6-958192026fc1",
+    "type": "fill",
+    "field": "zip",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:44.915Z",
+    "run_id": "b3468d58-e809-4df3-89a6-958192026fc1",
+    "type": "fill",
+    "field": "email",
+    "layer": 2,
+    "selector": "input[type=\"text\"]",
+    "matchedElement": "<input type=\"text\" id=\"firstName\" name=\"firstName\" required=\"\">",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:44.933Z",
+    "run_id": "b3468d58-e809-4df3-89a6-958192026fc1",
+    "type": "fill",
+    "field": "phone",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:49.462Z",
+    "run_id": "b3468d58-e809-4df3-89a6-958192026fc1",
+    "type": "fill",
+    "field": "cardName",
+    "layer": 2,
+    "selector": "[name=\"cardName\"]",
+    "matchedElement": "<input type=\"text\" id=\"cardName\" name=\"cardName\" required=\"\">",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:54.014Z",
+    "run_id": "b3468d58-e809-4df3-89a6-958192026fc1",
+    "type": "fill",
+    "field": "cardNumber",
+    "layer": 2,
+    "selector": "[name=\"cardNumber\"]",
+    "matchedElement": "<input type=\"text\" id=\"cardNumber\" name=\"cardNumber\" placeholder=\"1234 5678 9012 3456\" maxlength=\"19\" required=\"\">",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:58.561Z",
+    "run_id": "b3468d58-e809-4df3-89a6-958192026fc1",
+    "type": "fill",
+    "field": "expiry",
+    "layer": 2,
+    "selector": "[name=\"expiry\"]",
+    "matchedElement": "<input type=\"text\" id=\"expiry\" name=\"expiry\" placeholder=\"MM/YY\" maxlength=\"5\" required=\"\">",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:58.573Z",
+    "run_id": "b3468d58-e809-4df3-89a6-958192026fc1",
+    "type": "fill",
+    "field": "cvv",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:59.476Z",
+    "run_id": "34db98fb-2b35-4e3b-aab5-3edd7253e8ef",
+    "type": "fill",
+    "field": "firstName",
+    "layer": 4,
+    "selector": "[name=\"firstName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:59.491Z",
+    "run_id": "34db98fb-2b35-4e3b-aab5-3edd7253e8ef",
+    "type": "fill",
+    "field": "lastName",
+    "layer": 4,
+    "selector": "[name=\"lastName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:59.510Z",
+    "run_id": "34db98fb-2b35-4e3b-aab5-3edd7253e8ef",
+    "type": "fill",
+    "field": "address",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:59.525Z",
+    "run_id": "34db98fb-2b35-4e3b-aab5-3edd7253e8ef",
+    "type": "fill",
+    "field": "city",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:59.543Z",
+    "run_id": "34db98fb-2b35-4e3b-aab5-3edd7253e8ef",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "input[type=\"text\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:59.559Z",
+    "run_id": "34db98fb-2b35-4e3b-aab5-3edd7253e8ef",
+    "type": "fill",
+    "field": "phone",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:59.583Z",
+    "run_id": "34db98fb-2b35-4e3b-aab5-3edd7253e8ef",
+    "type": "fill",
+    "field": "cardName",
+    "layer": 4,
+    "selector": "[name=\"cardName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:59.602Z",
+    "run_id": "34db98fb-2b35-4e3b-aab5-3edd7253e8ef",
+    "type": "fill",
+    "field": "cardNumber",
+    "layer": 4,
+    "selector": "[name=\"cardNumber\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:59.624Z",
+    "run_id": "34db98fb-2b35-4e3b-aab5-3edd7253e8ef",
+    "type": "fill",
+    "field": "expiry",
+    "layer": 4,
+    "selector": "[name=\"expiry\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:39:59.638Z",
+    "run_id": "34db98fb-2b35-4e3b-aab5-3edd7253e8ef",
+    "type": "fill",
+    "field": "cvv",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:00.362Z",
+    "run_id": "a93f65fe-e875-4bb7-b9e7-ba59cc4d3c87",
+    "type": "fill",
+    "field": "firstName",
+    "layer": 4,
+    "selector": "[name=\"firstName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:00.372Z",
+    "run_id": "a93f65fe-e875-4bb7-b9e7-ba59cc4d3c87",
+    "type": "fill",
+    "field": "lastName",
+    "layer": 4,
+    "selector": "[name=\"lastName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:00.384Z",
+    "run_id": "a93f65fe-e875-4bb7-b9e7-ba59cc4d3c87",
+    "type": "fill",
+    "field": "address",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:00.399Z",
+    "run_id": "a93f65fe-e875-4bb7-b9e7-ba59cc4d3c87",
+    "type": "fill",
+    "field": "city",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:00.424Z",
+    "run_id": "a93f65fe-e875-4bb7-b9e7-ba59cc4d3c87",
+    "type": "fill",
+    "field": "zip",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:00.440Z",
+    "run_id": "a93f65fe-e875-4bb7-b9e7-ba59cc4d3c87",
+    "type": "fill",
+    "field": "phone",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:00.461Z",
+    "run_id": "a93f65fe-e875-4bb7-b9e7-ba59cc4d3c87",
+    "type": "fill",
+    "field": "cardName",
+    "layer": 4,
+    "selector": "[name=\"cardName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:00.484Z",
+    "run_id": "a93f65fe-e875-4bb7-b9e7-ba59cc4d3c87",
+    "type": "fill",
+    "field": "cardNumber",
+    "layer": 4,
+    "selector": "[name=\"cardNumber\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:00.501Z",
+    "run_id": "a93f65fe-e875-4bb7-b9e7-ba59cc4d3c87",
+    "type": "fill",
+    "field": "expiry",
+    "layer": 4,
+    "selector": "[name=\"expiry\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:00.517Z",
+    "run_id": "a93f65fe-e875-4bb7-b9e7-ba59cc4d3c87",
+    "type": "fill",
+    "field": "cvv",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:01.309Z",
+    "run_id": "f69b99dd-e4bd-4445-98f9-cdff08da828d",
+    "type": "fill",
+    "field": "firstName",
+    "layer": 4,
+    "selector": "[name=\"firstName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:01.325Z",
+    "run_id": "f69b99dd-e4bd-4445-98f9-cdff08da828d",
+    "type": "fill",
+    "field": "lastName",
+    "layer": 4,
+    "selector": "[name=\"lastName\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:01.343Z",
+    "run_id": "f69b99dd-e4bd-4445-98f9-cdff08da828d",
+    "type": "fill",
+    "field": "address",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:01.359Z",
+    "run_id": "f69b99dd-e4bd-4445-98f9-cdff08da828d",
+    "type": "fill",
+    "field": "city",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:01.384Z",
+    "run_id": "f69b99dd-e4bd-4445-98f9-cdff08da828d",
+    "type": "fill",
+    "field": "zip",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:01.403Z",
+    "run_id": "f69b99dd-e4bd-4445-98f9-cdff08da828d",
+    "type": "fill",
+    "field": "email",
+    "layer": 4,
+    "selector": "input[type=\"text\"]",
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:01.426Z",
+    "run_id": "f69b99dd-e4bd-4445-98f9-cdff08da828d",
+    "type": "fill",
+    "field": "phone",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:02.467Z",
+    "run_id": "8c6aea4a-ac7d-467b-8fad-ddeca81b1fb3",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:02.481Z",
+    "run_id": "8c6aea4a-ac7d-467b-8fad-ddeca81b1fb3",
+    "type": "fill",
+    "field": "password",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:04.673Z",
+    "run_id": "75856bd5-f0c0-49aa-af3d-8d613ff97984",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:04.690Z",
+    "run_id": "75856bd5-f0c0-49aa-af3d-8d613ff97984",
+    "type": "fill",
+    "field": "password",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:04.910Z",
+    "run_id": "75856bd5-f0c0-49aa-af3d-8d613ff97984",
+    "type": "assertion",
+    "step": "error message for email",
+    "layer": 1,
+    "selector": "#errorMessage",
+    "result": "pass",
+    "details": "Invalid credentials"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:05.591Z",
+    "run_id": "0a6a1beb-99c4-4ad6-b626-359bffcb3dbd",
+    "type": "fill",
+    "field": "email",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:05.613Z",
+    "run_id": "0a6a1beb-99c4-4ad6-b626-359bffcb3dbd",
+    "type": "fill",
+    "field": "password",
+    "layer": 1,
+    "result": "pass"
+  },
+  {
+    "timestamp": "2026-06-26T07:40:05.686Z",
+    "run_id": "0a6a1beb-99c4-4ad6-b626-359bffcb3dbd",
+    "type": "assertion",
+    "step": "error message for password",
+    "layer": 1,
+    "selector": "#errorMessage",
     "result": "pass",
     "details": "Invalid credentials"
   }
