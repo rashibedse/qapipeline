@@ -142,12 +142,41 @@ When('I enter an invalid {string}', async function (field) {
 });
 
 When('I click {word}', async function (action) {
-  const button = this.page.getByRole('button', { name: new RegExp(action, 'i') }).first();
-  if (await button.count() > 0) {
-    await button.click();
-    return;
+  const strategies = [
+    () => this.page.getByRole('button', { name: new RegExp(action, 'i') }).first().click(),
+    () => this.page.getByText(new RegExp(action, 'i')).first().click(),
+    () => this.page.locator(`button[id*="${action}" i]`).first().click(),
+    () => this.page.locator('button[type="submit"]').first().click(),
+  ];
+
+  for (const strategy of strategies) {
+    try {
+      await strategy();
+      console.log(`[Click] ✓ clicked '${action}'`);
+      return;
+    } catch { /* try next */ }
   }
-  await this.page.locator('button[type="submit"]').first().click();
+
+  throw new Error(`Could not click "${action}" using any strategy`);
+});
+
+When('I click the {string} button', async function (action) {
+  const strategies = [
+    () => this.page.getByRole('button', { name: new RegExp(action, 'i') }).first().click(),
+    () => this.page.getByText(new RegExp(action, 'i')).first().click(),
+    () => this.page.locator(`button[id*="${action}" i]`).first().click(),
+    () => this.page.locator('button[type="submit"]').first().click(),
+  ];
+
+  for (const strategy of strategies) {
+    try {
+      await strategy();
+      console.log(`[Click] ✓ clicked '${action}'`);
+      return;
+    } catch { /* try next */ }
+  }
+
+  throw new Error(`Could not click "${action}" using any strategy`);
 });
 
 When('I click the {string} button', async function (action) {
@@ -313,8 +342,9 @@ async function fillField(page, field, value, stepContext = '') {
 
   // ── Layer 1: Playwright semantic locators ────────────────────────────────
   const layer1Strategies = [
-    () => page.getByLabel(new RegExp(field, 'i')).fill(value, { timeout: 1500 }),
-    () => page.getByPlaceholder(new RegExp(field, 'i')).fill(value, { timeout: 1500 }),
+     () => page.getByLabel(new RegExp(field, 'i')).fill(value, { timeout: 1500 }),
+  () => page.getByPlaceholder(new RegExp(field, 'i')).fill(value, { timeout: 1500 }),
+  () => page.getByRole('textbox', { name: new RegExp(field, 'i') }).fill(value, { timeout: 1500 }),
   ];
 
   for (const strategy of layer1Strategies) {
